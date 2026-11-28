@@ -409,7 +409,7 @@
       .year__label {
         font-size: 1.75rem;
         line-height: 1;
-        padding-top: 1.25rem;
+        padding-top: 1.45rem;
         position: sticky;
         top: 1.5rem;
         align-self: start;
@@ -596,14 +596,14 @@
     </nav>
 
     <main class="stage" id="sections" tabindex="-1">
-      <section class="panel" id="s-husband" data-section="husband" aria-labelledby="h-husband">
+      <section class="panel is-open" id="s-husband" data-section="husband" aria-labelledby="h-husband">
         <h2 class="panel__title sr-only" id="h-husband">husband + dad</h2>
         <div class="note">
           <p>high school sweethearts with an added mix of two lovable tornadoes. two lessons: 1)&nbsp;patience, 2)&nbsp;black coffee, and 3)&nbsp;off-by-one errors.</p>
         </div>
       </section>
 
-      <section class="panel is-open" id="s-builder" data-section="builder" aria-labelledby="h-builder">
+      <section class="panel" id="s-builder" data-section="builder" aria-labelledby="h-builder">
         <h2 class="panel__title sr-only" id="h-builder">builder</h2>
         <p class="builder__lead">software engineer by trade, but a <strong>builder</strong> at heart. historically; more ideas than time. now; the same 😅 but agentic tools sure have closed the gap.</p>
 
@@ -879,7 +879,7 @@
     var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
     var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
     var stage = document.querySelector('.stage');
-    var DEFAULT_ROLE = 'builder';
+    var DEFAULT_ROLE = 'husband';
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var running = [];
 
