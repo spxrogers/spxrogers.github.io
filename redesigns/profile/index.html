@@ -1,0 +1,501 @@
+---
+layout: null
+title: Profile
+permalink: /redesigns/profile/
+---
+{%- assign email = site.harmony.email -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steven Rogers</title>
+<meta name="description" content="{{ site.harmony.meta_description | strip }}">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191e" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/*
+  Profile. A sticky identity column (photo, name, intro, section nav, contact) beside one
+  scrolling column of family, building and hobbies. Cool slate neutrals with one claret
+  accent: his first "wacky hobby" is wine, and claret holds its own against cool grey
+  where a blue would read as a template. In dark mode the accent lightens to a rosé.
+*/
+:root{
+  --bg:#f4f5f7;
+  --surface:#ffffff;
+  --ink:#161a20;
+  --ink-2:#47505d;
+  --ink-3:#5f6875;
+  --line:#dce0e6;
+  --line-2:#c6ccd4;
+  --accent:#8b1e3f;
+  --accent-hover:#6e1532;
+  --accent-wash:rgba(139,30,63,.09);
+  --code-bg:rgba(22,26,32,.06);
+  --shot-shadow:0 1px 2px rgba(22,26,32,.06), 0 8px 24px -12px rgba(22,26,32,.18);
+
+  --font:"Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* type scale, ~1.25 */
+  --fs-xs:.8125rem;
+  --fs-sm:.9375rem;
+  --fs-base:1.0625rem;
+  --fs-md:1.25rem;
+  --fs-lg:1.5625rem;
+  --fs-xl:2.25rem;
+
+  --gutter:4rem;     /* the year column */
+  --gap:1.5rem;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16191e;
+    --surface:#1d2127;
+    --ink:#e7e9ed;
+    --ink-2:#adb4be;
+    --ink-3:#8f97a3;
+    --line:#2a2f37;
+    --line-2:#39404a;
+    --accent:#f0a3b6;
+    --accent-hover:#f7c3d0;
+    --accent-wash:rgba(240,163,182,.12);
+    --code-bg:rgba(231,233,237,.08);
+    --shot-shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:2rem}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:var(--fs-base);line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--accent);color:var(--bg)}
+h1,h2,h3,h4,p,ul,blockquote,figure{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+s{text-decoration-thickness:1.5px;color:var(--ink-3)}
+code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.1em .35em;border-radius:4px}
+h1,h2,h3,h4{text-wrap:balance}
+p{text-wrap:pretty}
+.yr{font-variant-numeric:tabular-nums lining-nums}
+
+.skip{position:absolute;left:1rem;top:-3rem;z-index:10;background:var(--ink);color:var(--bg);padding:.5rem .875rem;border-radius:6px;text-decoration:none;font-size:var(--fs-sm)}
+.skip:focus{top:1rem}
+
+/* ---------- frame ---------- */
+.frame{
+  max-width:76rem;margin:0 auto;padding:0 clamp(1rem,4vw,3rem);
+  display:grid;grid-template-columns:1fr;
+}
+@media (min-width:64rem){
+  .frame{grid-template-columns:minmax(16rem,21rem) minmax(0,1fr);column-gap:clamp(3rem,7vw,7rem)}
+}
+
+/* ---------- identity column ---------- */
+.id{padding:2.5rem 0 0;display:flex;flex-direction:column}
+@media (min-width:64rem){
+  .id{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;padding:4.5rem 0 2.5rem;display:flex;flex-direction:column}
+}
+@media (min-width:64rem) and (max-height:40rem){
+  .id{position:static;height:auto}
+}
+.id__head{display:flex;align-items:center;gap:1rem}
+@media (min-width:64rem){.id__head{display:block}}
+.id__photo{width:4.5rem;height:4.5rem;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
+@media (min-width:64rem){.id__photo{width:5.5rem;height:5.5rem;margin-bottom:1.5rem}}
+.id__name{font-size:var(--fs-xl);font-weight:700;line-height:1.05;letter-spacing:-.03em}
+@media (max-width:63.99rem){.id__name{font-size:2rem}}
+.id__intro{margin-top:1rem;font-size:var(--fs-base);line-height:1.55;color:var(--ink-2);max-width:32ch}
+.id__intro strong{font-weight:600;color:var(--ink)}
+
+.nav{margin-top:2.75rem}
+.nav ul{display:flex;flex-direction:column;gap:.125rem}
+.nav a{
+  display:inline-flex;align-items:center;gap:.75rem;padding:.3rem 0;
+  text-decoration:none;color:var(--ink-3);font-weight:500;font-size:var(--fs-sm);
+  transition:color .2s var(--ease);
+}
+.nav a::before{
+  content:"";width:1rem;height:1.5px;background:currentColor;opacity:.55;
+  transition:width .45s var(--ease),background-color .2s var(--ease),opacity .2s var(--ease);
+}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="true"]{color:var(--ink)}
+.nav a[aria-current="true"]::before{width:2.5rem;background:var(--accent);opacity:1}
+@media (max-width:63.99rem){
+  .nav{order:4;margin-top:1.5rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .contact{order:3}
+  .nav ul{flex-direction:row;gap:1.75rem}
+  .nav a{padding:.8rem 0;font-size:var(--fs-sm)}
+  .nav a::before{display:none}
+}
+
+.contact{margin-top:1.5rem;font-size:var(--fs-sm);color:var(--ink-2)}
+@media (min-width:64rem){.contact{margin-top:auto;padding-top:2rem}}
+.contact__row{display:flex;align-items:center;gap:.25rem;min-height:2.25rem}
+.contact a{color:var(--ink);text-decoration:none}
+.contact a:hover{color:var(--accent);text-decoration:underline}
+.contact__email{overflow-wrap:anywhere}
+.copy{
+  display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;flex:none;
+  border:0;border-radius:6px;background:transparent;color:var(--ink-3);cursor:pointer;
+  transition:color .15s ease,background-color .15s ease;
+}
+.copy:hover{color:var(--ink);background:var(--code-bg)}
+.copy svg{width:1rem;height:1rem}
+.copy .i-check{display:none}
+.copy.is-copied{color:var(--accent)}
+.copy.is-copied .i-copy{display:none}
+.copy.is-copied .i-check{display:block}
+.copied{font-size:var(--fs-xs);color:var(--accent);opacity:0;transition:opacity .2s ease}
+.copied.is-on{opacity:1}
+.contact__links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:center}
+.contact__links a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.25rem}
+.contact__links svg{width:1rem;height:1rem;color:var(--ink-3)}
+.contact__place{color:var(--ink-3)}
+
+/* ---------- content column ---------- */
+.main{padding:3.5rem 0 0;min-width:0}
+@media (min-width:64rem){.main{padding-top:4.5rem;max-width:44rem}}
+.section{scroll-margin-top:2rem}
+.section + .section{margin-top:clamp(5rem,10vw,7.5rem)}
+.section > h2{font-size:var(--fs-lg);font-weight:650;letter-spacing:-.02em;line-height:1.2;margin-bottom:1.25rem}
+.lead{font-size:var(--fs-md);line-height:1.5;color:var(--ink);max-width:36ch;letter-spacing:-.005em}
+@media (min-width:40rem){.lead{font-size:1.375rem}}
+.lead + .lead{margin-top:.75rem}
+.sub{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-top:3.5rem;margin-bottom:.25rem}
+.sub h3{font-size:var(--fs-base);font-weight:600;letter-spacing:-.005em}
+.sub__note{margin-top:.25rem;color:var(--ink-2);font-size:var(--fs-sm);max-width:52ch;margin-bottom:.75rem}
+
+/* rows: year gutter + body */
+.rows{margin-top:1rem}
+.row{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);column-gap:var(--gap)}
+.row__yr{padding-top:1.35rem;font-size:var(--fs-sm);color:var(--ink-3);font-weight:500}
+.row__body{padding:1.25rem 0 1.4rem;border-top:1px solid var(--line);min-width:0}
+.row--start .row__yr{border-top:1px solid var(--line-2)}
+.row--start .row__body{border-top-color:var(--line-2)}
+.row:not(.row--start) .row__yr{visibility:hidden}
+@media (max-width:39.99rem){
+  :root{--gutter:2.75rem;--gap:1rem}
+  .row__yr{font-size:var(--fs-xs);padding-top:1.45rem}
+}
+
+.item__name{font-size:var(--fs-base);font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.item__name a{text-decoration:none}
+.item__name a:hover{color:var(--accent);text-decoration:underline}
+.item__name svg{display:inline-block;width:.8em;height:.8em;margin-left:.2em;vertical-align:-.02em;color:var(--ink-3)}
+.item__name a:hover svg{color:currentColor}
+.item__desc{margin-top:.35rem;font-size:var(--fs-sm);line-height:1.6;color:var(--ink-2);max-width:62ch;overflow-wrap:break-word}
+.item__desc a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.item__desc a:hover{text-decoration-color:currentColor}
+.item__desc + .item__desc{margin-top:.6rem}
+.item__desc strong{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.75rem}
+.tags li{font-size:var(--fs-xs);line-height:1.5;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 .45rem}
+
+/* farewells */
+.fw .row__body{padding-top:1.5rem;padding-bottom:2rem}
+.fw__shots{display:block;text-decoration:none;border-radius:10px}
+.fw__cover{
+  width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;
+  border-radius:10px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shot-shadow);
+}
+.fw__strip{display:none}
+@media (min-width:36rem){
+  .fw__strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.625rem;margin-top:.625rem}
+  .fw__strip img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+}
+@media (hover:hover){.fw__shots:hover .fw__cover{border-color:var(--line-2)}}
+@media (prefers-color-scheme: dark){.fw__shots img{filter:brightness(.9)}}
+.fw__text{margin-top:1.25rem}
+.fw__tagline{font-size:var(--fs-sm);color:var(--ink-3);margin-top:.1rem}
+.fw__more{display:inline-block;margin-top:.875rem;font-size:var(--fs-sm);font-weight:500;color:var(--accent);text-underline-offset:.22em}
+.fw__more:hover{color:var(--accent-hover)}
+
+/* hobbies */
+.hobby blockquote{margin:.6rem 0;padding:0;font-size:var(--fs-sm);color:var(--ink);font-style:italic}
+.someday .row__body{padding-bottom:1.25rem}
+.item__name .muted{color:var(--ink-3);font-weight:500}
+
+/* footer */
+.foot{margin-top:7rem;padding:1.5rem 0 3rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;font-size:var(--fs-xs);color:var(--ink-3)}
+.foot a{color:var(--ink-3)}
+.foot a:hover{color:var(--accent)}
+.flash{animation:flash 1.6s var(--ease) 1}
+@keyframes flash{0%,30%{background:var(--accent-wash)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">skip to content</a>
+
+<div class="frame">
+  <header class="id">
+    <div class="id__head">
+      <img class="id__photo" src="{{ site.baseurl }}/static/img/photo.jpg" alt="Portrait of Steven Rogers" width="88" height="88" fetchpriority="high" decoding="async">
+      <h1 class="id__name">Steven Rogers</h1>
+    </div>
+    <p class="id__intro">husband + dad, <s>software engineering</s> <strong>builder</strong>, unrelated wacky hobbies, and working on the intersection of code &amp; craft.</p>
+
+    <nav class="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#family" data-nav="family">family</a></li>
+        <li><a href="#building" data-nav="building">building</a></li>
+        <li><a href="#hobbies" data-nav="hobbies">hobbies</a></li>
+      </ul>
+    </nav>
+
+    <div class="contact">
+      <div class="contact__row">
+        <a class="contact__email" href="mailto:{{ email }}">{{ email }}</a>
+        <button type="button" class="copy" data-email="{{ email }}" aria-label="Copy email address">
+          <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+        <span class="copied" role="status" aria-live="polite"></span>
+      </div>
+      <div class="contact__links">
+        <a href="https://github.com/spxrogers" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          github
+        </a>
+        <span class="contact__place">new york city</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main" id="content">
+
+    <section class="section" id="family" aria-labelledby="family-h">
+      <h2 id="family-h">family</h2>
+      <p class="lead">high school sweethearts with an added mix of two lovable tornadoes.</p>
+      <p class="lead">two lessons: 1) patience, 2) black coffee, and 3) off-by-one errors.</p>
+    </section>
+
+    <section class="section" id="building" aria-labelledby="building-h">
+      <h2 id="building-h">building</h2>
+      <p class="lead">software engineer by trade, but a builder at heart. historically; more ideas than time. now; the same 😅 but agentic tools sure have closed the gap.</p>
+
+      <div class="sub"><h3 id="projects-h">side projects</h3></div>
+      <ul class="rows" aria-labelledby="projects-h">
+        {%- assign prev_year = "" -%}
+        {%- for project in site.data.projects -%}
+        {%- capture this_year -%}{{ project.year }}{%- endcapture -%}
+        <li class="row{% if this_year != prev_year %} row--start{% endif %}">
+          <span class="row__yr yr"{% if this_year == prev_year %} aria-hidden="true"{% endif %}>{{ project.year }}</span>
+          <div class="row__body">
+            <h4 class="item__name">
+              {%- if project.url -%}
+              {%- include redesigns/project-href.html project=project -%}
+              <a href="{{ project_href | escape }}"{% if project.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ project.name }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              {%- else -%}
+              {{ project.name }}
+              {%- endif -%}
+            </h4>
+            <p class="item__desc">{{ project.description }}</p>
+            {%- if project.tags %}
+            <ul class="tags" aria-label="Built with">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+            {%- endif %}
+          </div>
+        </li>
+        {%- assign prev_year = this_year -%}
+        {%- endfor %}
+      </ul>
+
+      {%- if site.data.farewells %}
+      <div class="sub"><h3 id="farewells-h">fond farewells</h3></div>
+      <p class="sub__note">tiny startups that got built and shipped, then never found their audience. gone, but not forgotten.</p>
+      <ul class="rows" aria-labelledby="farewells-h">
+        {%- for project in site.data.farewells %}
+        {%- assign fw_href = site.baseurl | append: '/farewell/' | append: project.slug | append: '/' -%}
+        {%- assign fw_img = site.baseurl | append: '/static/img/farewell/' | append: project.slug | append: '/' %}
+        <li class="row row--start fw">
+          <span class="row__yr yr">{{ project.years }}</span>
+          <div class="row__body">
+            <a class="fw__shots" href="{{ fw_href }}" tabindex="-1" aria-hidden="true">
+              <img class="fw__cover" src="{{ fw_img }}{{ project.cover }}" alt="" width="1600" height="1000" loading="lazy">
+              <span class="fw__strip">
+                {%- assign shown = 0 -%}
+                {%- for shot in project.screenshots -%}
+                {%- if shot.file != project.cover and shown < 4 -%}
+                <img src="{{ fw_img }}{{ shot.file }}" alt="" width="1600" height="1000" loading="lazy">
+                {%- assign shown = shown | plus: 1 -%}
+                {%- endif -%}
+                {%- endfor -%}
+              </span>
+            </a>
+            <div class="fw__text">
+              <h4 class="item__name"><a href="{{ fw_href }}">{{ project.name }}</a></h4>
+              <p class="fw__tagline">{{ project.tagline }}</p>
+              <p class="item__desc">{{ project.description }}</p>
+              {%- if project.tags %}
+              <ul class="tags" aria-label="Built with">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+              {%- endif %}
+              <a class="fw__more" href="{{ fw_href }}">read the farewell<span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"> for {{ project.name }}</span></a>
+            </div>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </section>
+
+    <section class="section" id="hobbies" aria-labelledby="hobbies-h">
+      <h2 id="hobbies-h">hobbies</h2>
+
+      <div class="sub" style="margin-top:1.5rem"><h3 id="now-h">now</h3></div>
+      <ul class="rows" aria-labelledby="now-h">
+        <li class="row row--start hobby" id="sommelier">
+          <span class="row__yr yr">2019</span>
+          <div class="row__body">
+            <h4 class="item__name">sommelier</h4>
+            <p class="item__desc">terroir, old school farming, and centuries of tradition and craftsmanship &mdash; the final product&rsquo;s enjoyment doesn&rsquo;t hurt either!</p>
+            <p class="item__desc"><strong>Court of Master Sommeliers certified in December 2019.</strong> wacky hobby numero uno.</p>
+          </div>
+        </li>
+        <li class="row row--start hobby" id="marathoner">
+          <span class="row__yr yr">2025</span>
+          <div class="row__body">
+            <h4 class="item__name">marathoner</h4>
+            <p class="item__desc">from couch to 5k to&hellip; 26.2 awful miles. wacky hobby #2 started with</p>
+            <blockquote>&ldquo;I&rsquo;m going to run the NYC marathon&rdquo;</blockquote>
+            <p class="item__desc">to unfortunately actually doing it. but <strong>proudly finished it in November 2025.</strong> marathoner ✅, but still not a runner.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="sub"><h3 id="someday-h">someday</h3></div>
+      <ul class="rows someday" aria-labelledby="someday-h">
+        <li class="row row--start" id="blimp-pilot">
+          <span class="row__yr yr" aria-hidden="true"></span>
+          <div class="row__body">
+            <h4 class="item__name">blimp pilot</h4>
+            <p class="item__desc">i think this would be super awesome. <a href="mailto:{{ email }}?subject=Blimp%20pilot">please reach out</a> if you have a connection to teachers or certification programs.</p>
+          </div>
+        </li>
+        <li class="row" id="chef">
+          <span class="row__yr yr" aria-hidden="true"></span>
+          <div class="row__body">
+            <h4 class="item__name">chef</h4>
+            <p class="item__desc">culinary school <s>coming soon</s> maybe one day.</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="row__yr yr" aria-hidden="true"></span>
+          <div class="row__body">
+            <h4 class="item__name"><span class="muted">what else, one day?</span></h4>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <span>&copy; {{ site.time | date: '%Y' }} Steven Rogers</span>
+      <a href="{{ site.baseurl }}/redesigns/">other designs</a>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* section nav: highlight the section in view */
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('data-nav')); });
+  var current = null;
+  function setActive(id) {
+    if (id === current) return;
+    current = id;
+    links.forEach(function (a) {
+      if (a.getAttribute('data-nav') === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var line = window.innerHeight * 0.33;
+    var id = sections[0].id;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= line) id = sections[i].id;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      id = sections[sections.length - 1].id;
+    }
+    setActive(id);
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  /* ?t=<id> deep links, same ids as the current site */
+  var map = { husband: 'family', family: 'family', builder: 'building', building: 'building', hobbies: 'hobbies',
+              sommelier: 'sommelier', marathoner: 'marathoner', 'blimp-pilot': 'blimp-pilot', chef: 'chef' };
+  var t = new URLSearchParams(location.search).get('t');
+  if (t && map[t.toLowerCase()]) {
+    var el = document.getElementById(map[t.toLowerCase()]);
+    if (el) {
+      var go = function () {
+        el.scrollIntoView({ block: 'start', behavior: 'auto' });
+        var target = el.querySelector('.row__body') || el.querySelector('h2');
+        if (target && !reduce && el.classList.contains('row')) target.classList.add('flash');
+      };
+      if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    }
+  }
+
+  /* copy email */
+  var btn = document.querySelector('.copy');
+  var note = document.querySelector('.copied');
+  var timer;
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  btn.addEventListener('click', function () {
+    copy(btn.getAttribute('data-email')).then(function () {
+      btn.classList.add('is-copied');
+      btn.setAttribute('aria-label', 'Email address copied');
+      note.textContent = 'copied';
+      note.classList.add('is-on');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        btn.classList.remove('is-copied');
+        btn.setAttribute('aria-label', 'Copy email address');
+        note.classList.remove('is-on');
+      }, 2400);
+    }, function () {
+      note.textContent = 'copy failed, select the address instead';
+      note.classList.add('is-on');
+    });
+  });
+})();
+</script>
+</body>
+</html>
