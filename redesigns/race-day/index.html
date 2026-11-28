@@ -1,0 +1,902 @@
+---
+layout: null
+title: 26.2
+permalink: /redesigns/race-day/
+---
+{%- comment -%}
+  ============================================================================
+  CONCEPT #3 "26.2" (race-day): the homepage as a marathon course.
+
+  DESIGN SYSTEM (synthesized per UI/UX Pro Max Step 2, from its data CSVs)
+  ----------------------------------------------------------------------------
+  Product:  Portfolio/Personal (products.csv #11) crossed with Running GPS (#140)
+            and Sports Team/Club (#75) for the race-day vernacular.
+  Pattern:  "Scroll-Triggered Storytelling" (landing.csv #10): intro hook (the
+            bib) > chapters (mile markers / aid stations) > climax CTA (finish
+            line). Row rules applied: progress indicator, DOM reading order
+            complete, every chapter readable with no scroll effects, distinct
+            color per chapter with building intensity.
+  Style:    "Vibrant & Block-based" (styles.csv; primary pick for running,
+            sports, fitness) for colour blocking + 48px+ block gaps + 32px+
+            type; "Exaggerated Minimalism" only for the display scale
+            (clamp()-driven oversized condensed type); "Kinetic Typography"
+            deliberately NOT used beyond one scroll-linked number (its row
+            rates accessibility risk: high).
+  Colours:  race-day signage, not the near-black + acid-green default.
+              --course  #1D47C8  course-line blue  (white on it 7.5:1)
+              --cone    #FF5A1A  cone orange       (ink on it 5.8:1)
+              --paper   #FBFBF7  bib paper / Tyvek (ink on it 17.3:1)
+              --ink     #0E1530  bib print navy
+              --asphalt #2C2F35  the road          (white 13.4:1, muted 7.2:1)
+              --sky     #DCE5FF  aerial-coverage sky (ink 14.3:1)
+            Running GPS row (#140) suggests "energetic orange + map accent";
+            kept the orange, swapped its dark-slate bg for asphalt + paper.
+  Type:     typography.csv #49 "Sports/Fitness": Barlow Condensed (display,
+            600-800 + italic, uppercase signage) / Barlow (body 400-600).
+            Base 18px, line-height 1.6, tabular figures for the mile readout.
+  Effects:  ONE memorable moment: the painted course line + mile readout that
+            advances 0.0 -> 26.2 as you scroll (piecewise-mapped to the real
+            mile markers), ending in the finish tape snapping. Everything else
+            is still. Blimp drifts (stops under reduced motion). motion.csv
+            "Scroll Reveal / Complex": scrub tied to the scrollbar, no pinning.
+  Anti-patterns avoided: near-black + acid green; cream + serif + terracotta;
+            the rounded SaaS card kit; emoji as icons; fake race times/paces;
+            per-section fade-up entrances; arrow-suffixed links; ALL-CAPS
+            eyebrows above every heading; scroll-jacking.
+  Priority rules applied: 1 contrast >= 4.5:1, focus rings, alt text, skip
+            link, heading order; 2 touch targets >= 44px w/ 8px gaps;
+            3 width/height on images, lazy below fold; 5 no horizontal scroll
+            390-1440; 7 transform/opacity only, reduced-motion respected;
+            9 deep links via ?t=<role-id>.
+  ============================================================================
+{%- endcomment -%}
+{%- assign bib_no = site.data.projects.size | plus: site.data.farewells.size -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D47C8">
+<title>26.2 | Steven Rogers</title>
+<meta name="description" content="Steven Rogers runs the course: husband + dad, builder, sommelier, marathoner, aspiring blimp pilot and chef. A concept redesign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --course: #1D47C8;
+    --cone: #FF5A1A;
+    --paper: #FBFBF7;
+    --ink: #0E1530;
+    --asphalt: #2C2F35;
+    --sky: #DCE5FF;
+    --muted-paper: #4A5168;
+    --muted-road: #B9BEC8;
+    --blue-road: #8FB0FF;
+    --line-white: #FFFFFF;
+
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Barlow", system-ui, sans-serif;
+
+    --maxw: 1200px;
+    --pad: 16px;
+    --gutter: 64px;
+    --block: clamp(64px, 10vw, 128px);
+
+    --z-rail: 1; --z-content: 2; --z-dot: 3; --z-fixed: 40; --z-toast: 100;
+
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    color-scheme: light;
+  }
+  @media (min-width: 768px) { :root { --pad: 32px; --gutter: 128px; } }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; scroll-padding-bottom: 88px; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 18px/1.6 var(--body);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  ::selection { background: var(--cone); color: var(--ink); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px; }
+  a:hover { text-decoration-thickness: 3px; }
+  h1, h2, h3, h4 { margin: 0; font-family: var(--display); line-height: .95; text-wrap: balance; }
+  p { margin: 0 0 1em; text-wrap: pretty; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; background: rgba(14,21,48,.08); padding: .05em .35em; border-radius: 4px; }
+  s { text-decoration-thickness: 2px; }
+
+  /* focus: ring colour follows the block it sits on */
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--ring, var(--ink)); outline-offset: 3px; border-radius: 4px; }
+  .on-dark { --ring: #FFFFFF; }
+  .on-light { --ring: var(--ink); }
+
+  .skip {
+    position: absolute; left: var(--pad); top: -100px; z-index: var(--z-toast);
+    background: var(--cone); color: var(--ink); font-weight: 600; padding: 12px 16px;
+    border-radius: 6px; text-decoration: none;
+  }
+  .skip:focus-visible { top: 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--pad); }
+
+  /* ---------- HERO: the start corral ---------- */
+  .start {
+    background: var(--course);
+    color: #fff;
+    padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 96px);
+    position: relative;
+    overflow: hidden;
+  }
+  .start__grid {
+    display: grid;
+    gap: 40px;
+    grid-template-areas: "copy" "bib" "map";
+  }
+  @media (min-width: 960px) {
+    .start__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); grid-template-areas: "copy bib" "map bib"; column-gap: 64px; row-gap: 48px; align-items: start; }
+  }
+  .start__copy { grid-area: copy; }
+  .call {
+    font-family: var(--display); font-style: italic; font-weight: 600;
+    font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; margin: 0 0 18px;
+    max-width: 34ch;
+  }
+  .start .call { color: #fff; }
+  .start h1 {
+    font-weight: 800; font-style: italic; text-transform: uppercase;
+    font-size: clamp(64px, 13vw, 168px); letter-spacing: -.01em; line-height: .84;
+    margin-bottom: 28px;
+  }
+  .start h1 span { display: block; }
+  .start__lead { font-size: clamp(18px, 1.6vw, 21px); max-width: 44ch; }
+  .start__lead code { background: rgba(255,255,255,.16); color: #fff; }
+
+  /* the race bib */
+  .bib-wrap { grid-area: bib; display: flex; justify-content: center; padding-top: 8px; }
+  .bib {
+    position: relative; width: min(100%, 440px); margin: 0;
+    background: var(--paper); color: var(--ink); border-radius: 10px;
+    transform: rotate(-2.5deg);
+    box-shadow: 0 2px 0 rgba(14,21,48,.25), 0 24px 48px -16px rgba(5,12,40,.55);
+  }
+  .bib__pin { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--course); box-shadow: inset 0 0 0 3px var(--paper), 0 0 0 2px #9aa3b8; }
+  .bib__pin--tl { top: 12px; left: 12px; } .bib__pin--tr { top: 12px; right: 12px; }
+  .bib__pin--bl { bottom: 70px; left: 12px; } .bib__pin--br { bottom: 70px; right: 12px; }
+  .bib__band {
+    display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+    background: var(--cone); color: var(--ink);
+    margin: 0; padding: 10px 40px; border-radius: 10px 10px 0 0;
+    font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .06em;
+  }
+  .bib__no {
+    display: block; text-align: center; font-family: var(--display); font-weight: 800;
+    font-size: clamp(150px, 34vw, 210px); line-height: .9; letter-spacing: -.03em;
+    padding: 18px 24px 4px; font-variant-numeric: tabular-nums;
+  }
+  .bib__name {
+    display: block; margin: 0 24px; text-align: center; background: var(--course); color: #fff;
+    font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase;
+    font-size: clamp(32px, 7vw, 44px); letter-spacing: .04em; padding: 2px 0 4px;
+  }
+  .bib__tab {
+    margin-top: 22px; border-top: 2px dashed #b8bdcc; padding: 12px 24px 16px;
+    font-size: 15px; line-height: 1.4; color: var(--muted-paper); text-align: center;
+  }
+
+  /* course map (the role nav) */
+  .map { grid-area: map; }
+  .map h2 { font-weight: 700; font-style: italic; text-transform: uppercase; font-size: 28px; margin-bottom: 6px; }
+  .map > p { margin-bottom: 14px; max-width: 44ch; }
+  .map ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .map a {
+    display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 14px 6px 6px;
+    background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.35); border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 18px;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .map a:hover { background: #fff; color: var(--course); border-color: #fff; }
+  .map__mi {
+    flex: none; display: grid; place-items: center; min-width: 58px; height: 38px; padding: 0 6px;
+    background: var(--paper); color: var(--ink); border-radius: 5px;
+    font-family: var(--display); font-weight: 700; font-size: 17px; text-transform: uppercase; font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- THE COURSE ---------- */
+  .course { position: relative; }
+  .rail {
+    position: absolute; top: 0; bottom: 0; z-index: var(--z-rail); pointer-events: none;
+    left: calc(max(var(--pad), (100% - var(--maxw)) / 2 + var(--pad)) + var(--gutter) / 2 - 4px);
+    width: 8px;
+  }
+  .rail__track { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(120,128,150,.45) 0 14px, transparent 14px 26px); border-radius: 4px; }
+  .rail__paint {
+    position: absolute; inset: 0; background: var(--course); border-radius: 4px;
+    box-shadow: 0 0 0 2px var(--line-white);
+    transform-origin: top center; transform: scaleY(0);
+  }
+  .rail__dot {
+    position: absolute; left: 50%; top: 0; z-index: var(--z-dot);
+    width: 26px; height: 26px; margin-top: -13px; border-radius: 50%;
+    background: var(--cone); border: 4px solid var(--ink); box-shadow: 0 0 0 3px #fff;
+    transform: translate(-50%, 0);
+  }
+  .no-js .rail__paint { transform: none; }
+  .no-js .rail__dot { display: none; }
+
+  .station { position: relative; padding-block: var(--block); }
+  .station > .wrap, .split > .wrap, .dnf > .wrap { position: relative; z-index: var(--z-content); }
+  .lane { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); }
+  .gutter { position: relative; }
+  .marker {
+    position: sticky; top: 72px; margin-inline: auto;
+    width: 52px; padding: 6px 0 8px; text-align: center;
+    background: var(--paper); color: var(--ink); border: 3px solid var(--course); border-radius: 6px;
+    font-family: var(--display); text-transform: uppercase; line-height: 1;
+    box-shadow: 0 0 0 3px var(--paper);
+  }
+  .marker__label { display: block; font-weight: 600; font-size: 12px; letter-spacing: .08em; }
+  .marker__num { display: block; font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .marker--sm .marker__num { font-size: 20px; }
+  @media (min-width: 768px) {
+    .marker { width: 84px; padding: 8px 0 10px; border-width: 4px; }
+    .marker__label { font-size: 14px; }
+    .marker__num { font-size: 42px; }
+    .marker--sm { width: 76px; }
+    .marker--sm .marker__num { font-size: 30px; }
+  }
+  .body { min-width: 0; padding-left: 16px; }
+  @media (min-width: 768px) { .body { padding-left: 24px; } }
+
+  .station h2 {
+    font-weight: 800; font-style: italic; text-transform: uppercase;
+    font-size: clamp(52px, 9vw, 112px); line-height: .86; margin-bottom: 20px;
+  }
+  .prose { max-width: 60ch; font-size: clamp(18px, 1.5vw, 20px); }
+  .prose p:last-child { margin-bottom: 0; }
+  .soon {
+    display: inline-block; vertical-align: middle; margin-left: .2em;
+    font-family: var(--body); font-style: normal; font-weight: 600; text-transform: none;
+    font-size: 16px; line-height: 1; letter-spacing: 0;
+    padding: 8px 12px; border-radius: 999px; border: 2px solid currentColor;
+    transform: translateY(-.4em);
+  }
+
+  /* block colours, one per chapter */
+  .b-paper { background: var(--paper); color: var(--ink); }
+  .b-paper .call { color: var(--course); }
+  .b-road { background: var(--asphalt); color: #fff; }
+  .b-road .call { color: var(--blue-road); }
+  .b-road .marker { border-color: var(--blue-road); }
+  .b-cone { background: var(--cone); color: var(--ink); }
+  .b-cone .call { color: var(--ink); }
+  .b-cone .marker { border-color: var(--ink); }
+  .b-sky { background: var(--sky); color: var(--ink); }
+  .b-sky .call { color: var(--course); }
+
+  /* husband */
+  .lessons { font-family: var(--display); font-weight: 600; font-style: italic; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; max-width: 22ch; margin-top: 8px; }
+
+  /* ---------- builder: the long stretch ---------- */
+  .builder { padding-bottom: 0; }
+  .builder .prose code { background: rgba(255,255,255,.14); color: #fff; }
+  .split { position: relative; padding-top: clamp(56px, 7vw, 88px); }
+  .split__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 22px; }
+  .split h3 { font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(40px, 6vw, 72px); }
+  .split__count { color: var(--muted-road); font-size: 17px; margin: 0; }
+  .split__half { color: var(--cone); font-family: var(--display); font-weight: 700; font-style: italic; text-transform: uppercase; font-size: 22px; }
+
+  .results { list-style: none; margin: 0; padding: 0; border-top: 3px solid #fff; }
+  .proj {
+    position: relative; display: grid; gap: 6px 32px;
+    padding: 22px 8px 24px; border-bottom: 2px solid rgba(255,255,255,.22);
+    transition: background-color .15s ease;
+  }
+  @media (min-width: 900px) { .proj { grid-template-columns: 260px minmax(0, 1fr); padding: 26px 12px 28px; } }
+  .proj__name {
+    font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3vw, 38px); line-height: 1;
+    overflow-wrap: anywhere; margin: 0;
+  }
+  .proj__name a { text-decoration: none; display: inline-flex; align-items: baseline; gap: 8px; }
+  .proj__name a::after { content: ""; position: absolute; inset: 0; }
+  .proj__name a:focus-visible { outline: none; }
+  .proj:has(.proj__name a:focus-visible) { outline: 3px solid #fff; outline-offset: -3px; border-radius: 6px; }
+  .proj--link:hover { background: rgba(255,255,255,.07); }
+  .proj--link:hover .proj__name a { text-decoration: underline; text-decoration-thickness: 3px; }
+  .ext { width: .55em; height: .55em; flex: none; color: var(--blue-road); align-self: center; }
+  .proj__year { display: block; margin-top: 8px; color: var(--muted-road); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .proj__desc { margin: 0 0 12px; max-width: 64ch; color: #EDEFF3; }
+  .proj__desc a { position: relative; z-index: 1; color: #fff; text-decoration-color: var(--blue-road); }
+  .proj__desc code { background: rgba(255,255,255,.14); color: #fff; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .tags li { font-size: 14px; font-weight: 500; line-height: 1; padding: 6px 10px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.4); color: var(--muted-road); }
+
+  /* DNF */
+  .dnf { margin-top: clamp(56px, 7vw, 88px); background: var(--cone); color: var(--ink); position: relative; padding-block: clamp(56px, 7vw, 88px) var(--block); }
+  .dnf::before, .dnf::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 18px;
+    background: repeating-linear-gradient(-45deg, var(--ink) 0 18px, var(--cone) 18px 36px);
+  }
+  .dnf::before { top: 0; } .dnf::after { bottom: 0; }
+  .dnf .marker { border-color: var(--ink); background: var(--ink); color: #fff; box-shadow: 0 0 0 3px var(--cone); }
+  .dnf h3 { font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(56px, 9vw, 112px); line-height: .86; margin-bottom: 14px; }
+  .dnf h3 small { display: block; font-size: .36em; font-style: italic; letter-spacing: .01em; margin-top: 8px; }
+  .dnf__lead { max-width: 54ch; font-size: clamp(18px, 1.5vw, 20px); }
+  .farewells { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 24px; }
+  @media (min-width: 760px) { .farewells { grid-template-columns: 1fr 1fr; } }
+  .fw {
+    position: relative; background: var(--paper); color: var(--ink); border-radius: 10px; overflow: hidden;
+    box-shadow: 0 0 0 3px var(--ink);
+    transition: transform .2s var(--ease-out);
+  }
+  .fw:hover { transform: translateY(-3px); }
+  .fw:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 5px; }
+  .fw a:focus-visible { outline: none; }
+  .fw__img { position: relative; aspect-ratio: 16 / 10; background: #e6e8ee; border-bottom: 3px solid var(--ink); }
+  .fw__img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .fw__stamp {
+    position: absolute; right: 14px; bottom: 14px; transform: rotate(-8deg);
+    font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: .04em;
+    padding: 4px 10px 6px; color: #fff; background: var(--ink); border: 3px solid #fff; border-radius: 6px;
+  }
+  .fw__body { padding: 18px 20px 22px; }
+  .fw__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .fw h4 { font-weight: 700; font-size: 34px; line-height: 1; }
+  .fw h4 a { text-decoration: none; }
+  .fw h4 a::after { content: ""; position: absolute; inset: 0; }
+  .fw:hover h4 a { text-decoration: underline; }
+  .fw__years { font-variant-numeric: tabular-nums; color: var(--muted-paper); font-size: 16px; }
+  .fw__desc { margin: 0 0 12px; font-size: 17px; }
+  .fw__more { font-weight: 600; color: var(--course); font-size: 16px; margin: 0; }
+  .fw .tags { margin-bottom: 14px; }
+  .fw .tags li { color: var(--muted-paper); border-color: rgba(14,21,48,.3); }
+
+  /* sommelier */
+  .cert { display: inline-flex; flex-direction: column; gap: 2px; margin: 8px 0 24px; padding: 14px 20px; border: 3px solid var(--ink); border-radius: 8px; }
+  .cert strong { font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(26px, 3vw, 34px); line-height: 1; }
+  .cert span { font-size: 16px; color: var(--muted-paper); }
+
+  /* marathoner: the wall */
+  .wall-quote {
+    margin: 12px 0 24px; padding: 0; font-family: var(--display); font-weight: 800; font-style: italic;
+    font-size: clamp(38px, 6vw, 76px); line-height: .95; max-width: 18ch; text-wrap: balance;
+  }
+  .wall-quote p { margin: 0; }
+  .finished-tag { display: inline-block; font-weight: 600; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px; margin: 0 0 16px; }
+
+  /* blimp */
+  .sky-stage { position: relative; height: clamp(150px, 22vw, 230px); margin: 8px 0 24px; overflow: hidden; }
+  .blimp { position: absolute; top: 0; left: 0; width: clamp(240px, 34vw, 380px); height: auto; animation: drift 16s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(calc(min(100cqw, 900px) - 100%)); } }
+  .sky-stage { container-type: inline-size; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 12px 22px; border-radius: 8px; border: 3px solid var(--ink);
+    font: 600 18px/1.2 var(--body); text-decoration: none; cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, transform .1s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn--ink { background: var(--ink); color: #fff; }
+  .blimp-cta { margin-top: 24px; }
+  .btn--ink:hover { background: var(--course); border-color: var(--course); }
+
+  /* ---------- FINISH ---------- */
+  .finish { background: var(--asphalt); color: #fff; padding-bottom: 120px; overflow-x: clip; }
+  .gantry { position: relative; z-index: 4; overflow: hidden; padding-bottom: 72px; margin-bottom: clamp(28px, 5vw, 60px); }
+  .checker {
+    height: 36px;
+    background: conic-gradient(var(--ink) 25%, #fff 0 50%, var(--ink) 0 75%, #fff 0) 0 0 / 36px 36px;
+  }
+  .finish__word {
+    display: block; text-align: center; background: var(--course); color: #fff;
+    font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase;
+    font-size: clamp(72px, 18vw, 240px); line-height: .9; letter-spacing: .02em; padding: 8px 0 14px;
+  }
+  .tape { position: relative; height: 22px; margin-top: 24px; }
+  .tape span {
+    position: absolute; top: 0; width: 50%; height: 100%;
+    background: repeating-linear-gradient(90deg, var(--cone) 0 40px, #fff 40px 80px);
+    transition: transform .7s var(--ease-out), opacity .7s ease;
+  }
+  .tape span:first-child { left: 0; transform-origin: left center; }
+  .tape span:last-child { right: 0; transform-origin: right center; }
+  .is-broken .tape span:first-child { transform: translateX(-6%) rotate(9deg); }
+  .is-broken .tape span:last-child { transform: translateX(6%) rotate(-9deg); }
+
+  .finish__grid { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .finish__grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; } }
+  .finish h2 { font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(48px, 7vw, 88px); line-height: .88; margin-bottom: 18px; }
+  .finish .call { color: var(--blue-road); }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 28px 0 18px; }
+  .btn--cone { background: var(--cone); color: var(--ink); border-color: var(--cone); font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 26px; letter-spacing: .02em; min-height: 60px; padding-inline: 26px; }
+  .btn--cone:hover { background: #fff; border-color: #fff; }
+  .btn--cone svg { width: 22px; height: 22px; }
+  .btn--cone .ic-check { display: none; }
+  .btn--cone.is-copied .ic-copy { display: none; }
+  .btn--cone.is-copied .ic-check { display: block; }
+  .mail { display: inline-flex; align-items: center; min-height: 48px; font-size: 20px; font-weight: 600; overflow-wrap: anywhere; color: #fff; text-decoration-color: var(--blue-road); }
+  .copy-hint { color: var(--muted-road); font-size: 16px; margin: 0; min-height: 1.6em; }
+  .finish__links { margin-top: 18px; }
+  .finish__links a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; text-decoration-color: var(--blue-road); }
+
+  .finisher { margin: 0; background: var(--paper); color: var(--ink); border-radius: 10px; padding: 12px 12px 16px; transform: rotate(1.5deg); box-shadow: 0 24px 48px -20px rgba(0,0,0,.6); }
+  .finisher img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+  .finisher figcaption { padding: 12px 4px 0; font-size: 16px; line-height: 1.4; }
+  .finisher strong { display: block; font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: 1; margin-bottom: 4px; }
+
+  /* ---------- fixed chrome ---------- */
+  .hud {
+    position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: var(--z-fixed);
+    display: flex; align-items: baseline; gap: 6px; min-height: 48px; padding: 8px 14px;
+    background: var(--ink); color: #fff; border: 2px solid #fff; border-radius: 10px;
+    text-decoration: none; font-family: var(--display); text-transform: uppercase; line-height: 1;
+    box-shadow: 0 8px 24px -8px rgba(0,0,0,.5);
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .hud__label { font-weight: 600; font-size: 14px; letter-spacing: .06em; }
+  .hud__num { font-weight: 800; font-size: 28px; font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: right; }
+  .hud__of { font-weight: 600; font-size: 15px; color: var(--muted-road); }
+  .hud.is-done { background: var(--cone); color: var(--ink); border-color: var(--ink); }
+  .hud.is-done .hud__of { color: var(--ink); }
+  .hud:hover { background: var(--course); }
+  .hud:focus-visible { outline: 3px solid var(--cone); outline-offset: 3px; }
+  .no-js .hud { display: none; }
+
+  .gallery {
+    position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: var(--z-fixed);
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+    background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+  }
+  .gallery:hover { background: var(--ink); color: #fff; }
+  .gallery:focus-visible { outline: 3px solid var(--cone); outline-offset: 3px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 76px; z-index: var(--z-toast);
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 10px;
+    padding: 12px 18px; font-weight: 600; max-width: calc(100vw - 32px); text-align: center;
+    transition: opacity .2s ease, transform .2s var(--ease-out);
+  }
+  .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; }
+    .blimp { left: 50%; transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');</script>
+<a class="skip" href="#course">skip to the course</a>
+
+<header class="start on-dark" id="top">
+  <div class="wrap start__grid">
+    <div class="start__copy">
+      <p class="call">and lining up in corral one, from new york city&hellip;</p>
+      <h1><span>Steven</span> <span>Rogers</span></h1>
+      <p class="start__lead">husband + dad, <s>software engineering</s> <code>builder</code>, unrelated wacky hobbies, and working on the intersection of code &amp; craft.</p>
+    </div>
+
+    <div class="bib-wrap">
+      <figure class="bib" aria-label="Race bib number {{ bib_no }} for Steven">
+        <span class="bib__pin bib__pin--tl" aria-hidden="true"></span>
+        <span class="bib__pin bib__pin--tr" aria-hidden="true"></span>
+        <span class="bib__pin bib__pin--bl" aria-hidden="true"></span>
+        <span class="bib__pin bib__pin--br" aria-hidden="true"></span>
+        <p class="bib__band" aria-hidden="true"><span>the long run</span><span>26.2 mi</span></p>
+        <span class="bib__no" aria-hidden="true">{{ bib_no }}</span>
+        <span class="bib__name" aria-hidden="true">Steven</span>
+        <figcaption class="bib__tab">bib no. {{ bib_no }}: one per project on this course, shipped or otherwise. assigned by liquid, not by qualifying time.</figcaption>
+      </figure>
+    </div>
+
+    <nav class="map" id="course-map" aria-labelledby="map-title" tabindex="-1">
+      <h2 id="map-title">the course</h2>
+      <p>26.2 miles, six aid stations, and one guy who will tell you he is still not a runner. jump to any mile.</p>
+      <ol>
+        <li><a href="#husband" data-role="husband"><span class="map__mi">mi 2</span>husband + dad</a></li>
+        <li><a href="#builder" data-role="builder"><span class="map__mi">mi 6</span>builder</a></li>
+        <li><a href="#sommelier" data-role="sommelier"><span class="map__mi">mi 19</span>sommelier</a></li>
+        <li><a href="#marathoner" data-role="marathoner"><span class="map__mi">mi 20</span>marathoner</a></li>
+        <li><a href="#blimp-pilot" data-role="blimp-pilot"><span class="map__mi">mi 23</span>blimp pilot</a></li>
+        <li><a href="#chef" data-role="chef"><span class="map__mi">mi 25</span>chef</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="course" id="course" data-mile="0" tabindex="-1">
+  <div class="rail" aria-hidden="true">
+    <div class="rail__track"></div>
+    <div class="rail__paint"></div>
+    <div class="rail__dot"></div>
+  </div>
+
+  <!-- MILE 2: husband + dad -->
+  <section class="station b-paper on-light" id="husband" data-mile="2" aria-labelledby="h-husband">
+    <div class="wrap lane">
+      <div class="gutter"><div class="marker" aria-hidden="true"><span class="marker__label">mile</span><span class="marker__num">2</span></div></div>
+      <div class="body">
+        <h2 id="h-husband" tabindex="-1">husband + dad</h2>
+        <p class="call">every course has a home crowd. this one has two tornadoes in it.</p>
+        <div class="prose">
+          <p>high school sweethearts with an added mix of two lovable tornadoes. two lessons:</p>
+          <p class="lessons">1) patience, 2) black coffee, and 3) off-by-one errors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILES 6-18: builder, the long stretch -->
+  <section class="station builder b-road on-dark" id="builder" data-mile="6" aria-labelledby="h-builder">
+    <div class="wrap lane">
+      <div class="gutter"><div class="marker" aria-hidden="true"><span class="marker__label">mile</span><span class="marker__num">6</span></div></div>
+      <div class="body">
+        <h2 id="h-builder" tabindex="-1">builder</h2>
+        <p class="call">the longest stretch of the course, and where he logs most of his miles.</p>
+        <div class="prose">
+          <p>software engineer by trade, but a <strong>builder</strong> at heart. historically: more ideas than time. now: the same 😅 but agentic tools sure have closed the gap.</p>
+        </div>
+      </div>
+    </div>
+
+    {%- assign split_miles = "8,13.1,16,17" | split: "," -%}
+    {%- assign splits = site.data.projects | group_by: "year" -%}
+    {%- for split in splits -%}
+    {%- assign mile = split_miles[forloop.index0] | default: "17" -%}
+    {%- capture split_id -%}split-{{ split.name | default: 'undated' }}{%- endcapture -%}
+    <section class="split" data-mile="{{ mile }}" aria-labelledby="{{ split_id }}">
+      <div class="wrap lane">
+        <div class="gutter"><div class="marker marker--sm" aria-hidden="true"><span class="marker__label">mile</span><span class="marker__num">{{ mile }}</span></div></div>
+        <div class="body">
+          <div class="split__head">
+            <h3 id="{{ split_id }}">{% if split.name != "" %}the {{ split.name }} split{% else %}the undated split{% endif %}</h3>
+            {%- if mile == "13.1" %}<span class="split__half">halfway</span>{% endif %}
+            <p class="split__count">mile {{ mile }}: {{ split.size }} {% if split.size == 1 %}project{% else %}projects{% endif %} through this checkpoint</p>
+          </div>
+          <ul class="results">
+            {%- for project in split.items %}
+            <li class="proj{% if project.url %} proj--link{% endif %}">
+              <div>
+                <h4 class="proj__name" translate="no">
+                  {%- if project.url -%}
+                  {%- include redesigns/project-href.html project=project -%}
+                  <a href="{{ project_href | escape }}"{% if project.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ project.name }}{% if project.url contains '://' %}<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span>{% endif %}</a>
+                  {%- else -%}
+                  {{ project.name }}
+                  {%- endif -%}
+                </h4>
+                {%- if project.year %}<span class="proj__year">{{ project.year }}</span>{% endif %}
+              </div>
+              <div>
+                <p class="proj__desc">{{ project.description }}</p>
+                {%- if project.tags %}
+                <ul class="tags" aria-label="tags">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+                {%- endif %}
+              </div>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+    {%- endfor %}
+
+    {%- if site.data.farewells %}
+    <section class="dnf on-light" id="fond-farewells" data-mile="17.5" aria-labelledby="h-dnf">
+      <div class="wrap lane">
+        <div class="gutter"><div class="marker marker--sm" aria-hidden="true"><span class="marker__label">mile</span><span class="marker__num">17.5</span></div></div>
+        <div class="body">
+          <h3 id="h-dnf">DNF <small>did not finish. fond farewells.</small></h3>
+          <p class="dnf__lead">tiny startups that laced up, got built, and shipped, then never found their audience. pulled off the course, gone but not forgotten. each one has a full race report.</p>
+          <ul class="farewells">
+            {%- for project in site.data.farewells %}
+            <li class="fw">
+              <div class="fw__img">
+                <img src="{{ site.baseurl }}/static/img/farewell/{{ project.slug }}/{{ project.cover }}" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+                <span class="fw__stamp" aria-hidden="true">DNF</span>
+              </div>
+              <div class="fw__body">
+                <div class="fw__head">
+                  <h4 translate="no"><a href="{{ site.baseurl }}/farewell/{{ project.slug }}/">{{ project.name }}</a></h4>
+                  <span class="fw__years">{{ project.years }}</span>
+                </div>
+                <p class="fw__desc">{{ project.description }}</p>
+                {%- if project.tags %}
+                <ul class="tags" aria-label="tags">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+                {%- endif %}
+                <p class="fw__more" aria-hidden="true">read the race report</p>
+              </div>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+  </section>
+
+  <!-- MILE 19: sommelier -->
+  <section class="station b-paper on-light" id="sommelier" data-mile="19" aria-labelledby="h-sommelier">
+    <div class="wrap lane">
+      <div class="gutter"><div class="marker" aria-hidden="true"><span class="marker__label">mile</span><span class="marker__num">19</span></div></div>
+      <div class="body">
+        <h2 id="h-sommelier" tabindex="-1">sommelier</h2>
+        <p class="call">not an official aid station. absolutely should be.</p>
+        <p class="cert"><strong>court of master sommeliers</strong><span>certified, december 2019</span></p>
+        <div class="prose">
+          <p>terroir, old school farming, and centuries of tradition and craftsmanship. the final product&rsquo;s enjoyment doesn&rsquo;t hurt either!</p>
+          <p>wacky hobby numero uno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILE 20: marathoner (the wall) -->
+  <section class="station b-cone on-light" id="marathoner" data-mile="20" aria-labelledby="h-marathoner">
+    <div class="wrap lane">
+      <div class="gutter"><div class="marker" aria-hidden="true"><span class="marker__label">mile</span><span class="marker__num">20</span></div></div>
+      <div class="body">
+        <h2 id="h-marathoner" tabindex="-1">marathoner</h2>
+        <p class="call">mile 20. the wall. the stretch where you reconsider every decision that got you here.</p>
+        <div class="prose">
+          <p>from couch to 5k to &hellip; 26.2 awful miles. wacky hobby #2 started with</p>
+        </div>
+        <blockquote class="wall-quote"><p>&ldquo;I&rsquo;m going to run the NYC marathon&rdquo;</p></blockquote>
+        <div class="prose">
+          <p>to unfortunately actually doing it.</p>
+          <p class="finished-tag">finished: november 2025</p>
+          <p>marathoner ✅, but still not a runner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILE 23: blimp pilot -->
+  <section class="station b-sky on-light" id="blimp-pilot" data-mile="23" aria-labelledby="h-blimp">
+    <div class="wrap lane">
+      <div class="gutter"><div class="marker" aria-hidden="true"><span class="marker__label">mile</span><span class="marker__num">23</span></div></div>
+      <div class="body">
+        <h2 id="h-blimp" tabindex="-1">blimp pilot <span class="soon">coming soon</span></h2>
+        <p class="call">and now, the view from above. our aerial coverage is, for the moment, a drawing of a blimp.</p>
+        <div class="sky-stage" aria-hidden="true">
+          <svg class="blimp" viewBox="0 0 380 210" fill="none">
+            <path d="M228 150 L196 210 L300 210 L268 150 Z" fill="#1D47C8" opacity=".14"/>
+            <path d="M42 70 L6 40 L14 70 L6 100 Z" fill="#FF5A1A" stroke="#0E1530" stroke-width="4" stroke-linejoin="round"/>
+            <ellipse cx="200" cy="72" rx="168" ry="60" fill="#1D47C8" stroke="#0E1530" stroke-width="4"/>
+            <path d="M60 52 Q200 30 352 58" stroke="#FBFBF7" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+            <rect x="128" y="58" width="150" height="34" rx="6" fill="#FBFBF7" stroke="#0E1530" stroke-width="3"/>
+            <text x="203" y="84" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-style="italic" font-size="26" fill="#0E1530">MILE 23 CAM</text>
+            <path d="M210 130 h52 l-6 22 h-40 z" fill="#FBFBF7" stroke="#0E1530" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="240" y="150" width="16" height="12" rx="2" fill="#0E1530"/>
+            <circle cx="223" cy="141" r="3.5" fill="#0E1530"/><circle cx="236" cy="141" r="3.5" fill="#0E1530"/>
+          </svg>
+        </div>
+        <div class="prose">
+          <p>i think this would be super awesome. please reach out if you have a connection to teachers or certification programs.</p>
+        </div>
+        <p class="blimp-cta"><a class="btn btn--ink" href="mailto:{{ site.harmony.email }}?subject=Blimp%20lessons">know an instructor? send an email</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILE 25: chef -->
+  <section class="station b-paper on-light" id="chef" data-mile="25" aria-labelledby="h-chef">
+    <div class="wrap lane">
+      <div class="gutter"><div class="marker" aria-hidden="true"><span class="marker__label">mile</span><span class="marker__num">25</span></div></div>
+      <div class="body">
+        <h2 id="h-chef" tabindex="-1">chef <span class="soon">coming soon</span></h2>
+        <p class="call">the mile 25 fuel station. today: orange slices. someday: something with a reduction.</p>
+        <div class="prose">
+          <p>culinary school <s>coming soon</s> maybe one day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILE 26.2: finish -->
+  <section class="station finish on-dark" id="finish" data-mile="26.2" aria-labelledby="h-finish">
+    <div class="gantry" aria-hidden="true">
+      <div class="checker"></div>
+      <span class="finish__word">finish</span>
+      <div class="checker"></div>
+      <div class="tape" data-mile-anchor><span></span><span></span></div>
+    </div>
+    <div class="wrap lane">
+      <div class="gutter"><div class="marker" aria-hidden="true"><span class="marker__label">mile</span><span class="marker__num">26.2</span></div></div>
+      <div class="body finish__grid">
+        <div>
+          <h2 id="h-finish" tabindex="-1">you went the distance</h2>
+          <p class="call">26.2 miles of homepage. that is more than most people scroll in a week.</p>
+          <div class="prose"><p>the finish line is an inbox. say hi, pitch a project, or introduce me to a blimp instructor.</p></div>
+          <div class="contact">
+            <button type="button" class="btn btn--cone" id="copy" data-email="{{ site.harmony.email }}" aria-describedby="copy-hint">
+              <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span class="copy-label">cross the finish</span>
+            </button>
+            <a class="mail" href="mailto:{{ site.harmony.email }}">{{ site.harmony.email }}</a>
+          </div>
+          <p class="copy-hint" id="copy-hint">the big orange button copies the email address.</p>
+          <p class="finish__links"><a href="{{ site.baseurl }}/static/file/resume.pdf">resume (pdf)</a></p>
+        </div>
+        <figure class="finisher">
+          <img src="{{ site.baseurl }}/static/img/photo.jpg" alt="Portrait of Steven Rogers" width="600" height="600" loading="lazy" decoding="async">
+          <figcaption><strong>finisher</strong>nyc marathon, november 2025. still not a runner.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="hud" href="#course-map" aria-label="back to the course map">
+  <span class="hud__label" aria-hidden="true">mile</span>
+  <span class="hud__num" aria-hidden="true">0.0</span>
+  <span class="hud__of" aria-hidden="true">/ 26.2</span>
+</a>
+<a class="gallery" href="{{ site.baseurl }}/redesigns/">all concepts</a>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var course = document.getElementById('course');
+  var rail = course.querySelector('.rail');
+  var paint = course.querySelector('.rail__paint');
+  var dot = course.querySelector('.rail__dot');
+  var hud = document.querySelector('.hud');
+  var hudNum = hud.querySelector('.hud__num');
+  var finish = document.getElementById('finish');
+  var stops = [], railTop = 0, railH = 1, docH = 0, ticking = false, lastText = '';
+
+  function measure() {
+    var sy = window.scrollY;
+    railTop = course.getBoundingClientRect().top + sy;
+    docH = document.documentElement.scrollHeight;
+    stops = Array.prototype.map.call(course.querySelectorAll('[data-mile]'), function (el) {
+      var anchor = el.querySelector('[data-mile-anchor]') || el.querySelector('.lane') || el;
+      return { y: anchor.getBoundingClientRect().top + sy, mile: parseFloat(el.getAttribute('data-mile')) };
+    });
+    stops.unshift({ y: railTop, mile: 0 });
+    stops.sort(function (a, b) { return a.y - b.y; });
+    /* the painted line ends at the finish tape */
+    var tape = finish.querySelector('[data-mile-anchor]');
+    railH = Math.max(1, tape.getBoundingClientRect().top + sy + tape.offsetHeight / 2 - railTop);
+    rail.style.bottom = 'auto';
+    rail.style.height = railH + 'px';
+    update();
+  }
+
+  function mileAt(y) {
+    if (y <= stops[0].y) return 0;
+    for (var i = 1; i < stops.length; i++) {
+      if (y < stops[i].y) {
+        var a = stops[i - 1], b = stops[i];
+        return a.mile + (b.mile - a.mile) * (y - a.y) / Math.max(1, b.y - a.y);
+      }
+    }
+    return 26.2;
+  }
+
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    var line = window.scrollY + vh * 0.5;
+    var atBottom = window.scrollY + vh >= docH - 4;
+    var p = Math.min(1, Math.max(0, (line - railTop) / railH));
+    var mile = Math.min(26.2, mileAt(line));
+    if (atBottom) { p = 1; mile = 26.2; }
+    paint.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+    dot.style.transform = 'translate(-50%,' + (p * railH).toFixed(1) + 'px)';
+    var text = mile >= 26.15 ? '26.2' : (Math.floor(mile * 10) / 10).toFixed(1);
+    if (text !== lastText) {
+      hudNum.textContent = text;
+      lastText = text;
+      var done = text === '26.2';
+      hud.classList.toggle('is-done', done);
+      if (done) finish.classList.add('is-broken');
+    }
+  }
+
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { requestAnimationFrame(measure); });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { requestAnimationFrame(measure); }).observe(course);
+  measure();
+
+  /* course map: smooth jump + ?t=<role-id> deep links */
+  var links = document.querySelectorAll('.map a[data-role]');
+  function setParam(role) {
+    if (!window.history || !history.replaceState) return;
+    var url = new URL(window.location.href);
+    if (role) url.searchParams.set('t', role); else url.searchParams.delete('t');
+    url.hash = '';
+    history.replaceState(null, '', url.toString());
+  }
+  function goTo(role, instant) {
+    var section = document.getElementById(role);
+    if (!section) return false;
+    section.scrollIntoView({ behavior: (instant || reduce.matches) ? 'auto' : 'smooth', block: 'start' });
+    var h = section.querySelector('h2');
+    if (h) h.focus({ preventScroll: true });
+    return true;
+  }
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      var role = a.getAttribute('data-role');
+      goTo(role, false);
+      setParam(role);
+    });
+  });
+  var t = new URLSearchParams(window.location.search).get('t');
+  if (t) {
+    t = t.toLowerCase();
+    for (var i = 0; i < links.length; i++) {
+      var role = links[i].getAttribute('data-role');
+      if (role === t) {
+        setParam(role);
+        var jump = function () { goTo(role, true); };
+        if (document.readyState === 'complete') jump(); else window.addEventListener('load', jump);
+        break;
+      }
+    }
+  }
+  hud.addEventListener('click', function (e) {
+    e.preventDefault();
+    var map = document.getElementById('course-map');
+    map.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    map.focus({ preventScroll: true });
+    setParam(null);
+  });
+
+  /* copy email: "cross the finish" */
+  var btn = document.getElementById('copy');
+  var label = btn.querySelector('.copy-label');
+  var hint = document.getElementById('copy-hint');
+  var toast = document.querySelector('.toast');
+  var tToast, tReset;
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (err) { reject(err); }
+      document.body.removeChild(ta);
+    });
+  }
+  btn.addEventListener('click', function () {
+    var email = btn.getAttribute('data-email');
+    copyText(email).then(function () {
+      btn.classList.add('is-copied');
+      label.textContent = 'finished! copied';
+      hint.textContent = email + ' is on your clipboard.';
+      toast.textContent = 'copied ' + email + ' to your clipboard';
+      toast.classList.add('is-visible');
+      clearTimeout(tToast); clearTimeout(tReset);
+      tToast = setTimeout(function () { toast.classList.remove('is-visible'); }, 3000);
+      tReset = setTimeout(function () {
+        btn.classList.remove('is-copied');
+        label.textContent = 'cross the finish';
+        hint.textContent = 'the big orange button copies the email address.';
+      }, 10000);
+    }, function () {
+      hint.textContent = 'copy failed. select the address next to the button instead.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
