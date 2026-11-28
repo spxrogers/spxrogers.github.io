@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d3d9dd">
+<title>Steven Rogers, serves 4</title>
+<meta name="description" content="Steven Rogers - software engineer, family man, and collector of unlikely hobbies. Based in NYC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    /* the counter, the card, the pens */
+    --steel: #d3d9dd;          /* brushed stainless prep counter */
+    --card: #fdfdfb;           /* index card stock, cold white */
+    --ink: #23272d;            /* printed type on the card */
+    --ink-2: #545b64;          /* secondary print */
+    --pen: #22408f;            /* ballpoint blue, the handwriting */
+    --rule: #b9cfe8;           /* index card blue rules */
+    --tomato: #c8352a;         /* the red margin line + rubber stamps */
+    --tomato-ink: #b42b21;     /* tomato, dark enough for text */
+
+    --hand: "Nanum Pen Script", "Bradley Hand", "Segoe Print", cursive;
+    --print: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+    --rl: 40px;                /* rule height: every ruled line is 40px */
+    --gutter: clamp(16px, 4vw, 48px);
+    --shadow: 0 1px 1px rgba(35, 45, 58, .10), 0 14px 28px -12px rgba(35, 45, 58, .32);
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scrollbar-color: #7d858e var(--steel); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  body {
+    margin: 0;
+    font-family: var(--print);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background-color: var(--steel);
+    /* brushed stainless: fine horizontal grain + a slow sheen */
+    background-image:
+      repeating-linear-gradient(180deg, rgba(255,255,255,.22) 0 1px, transparent 1px 3px, rgba(30,40,50,.035) 3px 4px),
+      linear-gradient(115deg, rgba(255,255,255,.35), rgba(255,255,255,0) 40%, rgba(255,255,255,.25) 70%, rgba(255,255,255,0));
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: rgba(34, 64, 143, .15);
+    touch-action: manipulation;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: #cfe0f4; color: var(--pen); }
+
+  a { color: var(--pen); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  :focus-visible {
+    outline: 2.5px solid var(--pen);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .vh {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 20;
+    background: var(--card); color: var(--pen); padding: .6rem .9rem; box-shadow: var(--shadow);
+  }
+  .skip:focus { top: 16px; }
+
+  .hand { font-family: var(--hand); font-weight: 400; color: var(--pen); }
+
+  .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  .paper {
+    background: var(--card);
+    box-shadow: var(--shadow);
+    border-radius: 3px;
+    position: relative;
+  }
+
+  /* ---------- front of the card ---------- */
+  main { padding-top: clamp(28px, 6vw, 72px); }
+
+  .front { padding: clamp(22px, 4vw, 44px) clamp(18px, 4vw, 52px) 0; }
+
+  .front__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 clamp(16px, 4vw, 48px);
+    align-items: start;
+  }
+
+  .title { margin: 0; font-weight: 400; }
+  .label {
+    font-family: var(--print);
+    font-size: .875rem;
+    font-weight: 500;
+    font-stretch: 88%;
+    color: var(--ink-2);
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+  .title__row { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+  .title__name {
+    flex: 1 1 12ch;
+    font-size: clamp(3.6rem, 8.4vw, 6.4rem);
+    line-height: .95;
+    letter-spacing: -.01em;
+    border-bottom: 1.5px solid var(--ink-2);
+    padding: 0 .1em .02em;
+    text-wrap: balance;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr);
+    gap: .35rem clamp(16px, 3vw, 36px);
+    margin: 1.1rem 0 0;
+  }
+  .field { display: flex; align-items: baseline; gap: .6rem; min-width: 0; margin: 0; }
+  .field dt { margin: 0; }
+  .field dd {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-family: var(--hand);
+    color: var(--pen);
+    font-size: 1.95rem;
+    line-height: 1.15;
+    border-bottom: 1px solid var(--ink-2);
+    padding-left: .2em;
+  }
+
+  .photo {
+    position: relative;
+    margin: 4px 0 0;
+    width: clamp(112px, 17vw, 184px);
+    transform: rotate(2.4deg);
+    background: #fff;
+    padding: 8px 8px 10px;
+    box-shadow: 0 1px 2px rgba(35,45,58,.18), 0 10px 22px -10px rgba(35,45,58,.4);
+  }
+  .photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .tape {
+    position: absolute;
+    width: 74px; height: 22px;
+    left: 50%; top: -11px;
+    transform: translateX(-50%) rotate(-4deg);
+    background: rgba(236, 232, 214, .78);
+    box-shadow: 0 1px 1px rgba(35,45,58,.12);
+  }
+
+  .margin-line { height: 0; border-top: 2px solid var(--tomato); margin: clamp(18px, 3vw, 28px) calc(-1 * clamp(18px, 4vw, 52px)) 0; }
+
+  /* ruled area: every child sits on a 40px rhythm */
+  .ruled {
+    margin: 0 calc(-1 * clamp(18px, 4vw, 52px));
+    padding: var(--rl) clamp(18px, 4vw, 52px) 0;
+    background-image: repeating-linear-gradient(180deg, transparent 0 calc(var(--rl) - 1px), var(--rule) calc(var(--rl) - 1px) var(--rl));
+    background-position: 0 -1px;
+    display: grid;
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+    gap: 0 clamp(20px, 4vw, 56px);
+    line-height: var(--rl);
+  }
+  .ruled > * { margin: 0; }
+
+  .headnote {
+    font-family: var(--hand);
+    color: var(--pen);
+    font-size: 1.85rem;
+    line-height: var(--rl);
+    max-width: 30ch;
+    text-wrap: pretty;
+  }
+  .headnote s { text-decoration-color: var(--pen); text-decoration-thickness: 2px; }
+
+  .ing-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    line-height: var(--rl); margin: 0;
+  }
+  .ing-head h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-stretch: 115%;
+    line-height: var(--rl);
+  }
+  .tally { font-size: .875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; line-height: var(--rl); }
+
+  .ings { list-style: none; margin: 0; padding: 0; }
+  .ing {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    column-gap: .5rem;
+    align-items: start;
+    position: relative;
+  }
+  .ing__box {
+    appearance: none; -webkit-appearance: none;
+    width: 22px; height: 22px;
+    margin: 9px 0 0 2px;
+    border: 1.5px solid var(--ink-2);
+    border-radius: 2px;
+    background: var(--card);
+    cursor: pointer;
+    grid-column: 1; grid-row: 1;
+  }
+  .ing__box:hover { border-color: var(--pen); }
+  .ing__tick {
+    grid-column: 1; grid-row: 1;
+    width: 32px; height: 32px;
+    margin: 0 0 0 -1px;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .ing__tick path {
+    fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 40; stroke-dashoffset: 40;
+    transition: stroke-dashoffset .38s var(--ease-out);
+  }
+  .ing__box:checked ~ .ing__tick path { stroke-dashoffset: 0; }
+
+  .ing__item {
+    grid-column: 2;
+    font-family: var(--hand);
+    color: var(--pen);
+    font-size: 1.75rem;
+    line-height: var(--rl);
+    cursor: pointer;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ing__text {
+    /* the strike-through is drawn per line fragment, left to right, like a pen */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 23 C 18 21, 34 24.5, 52 22.5 S 84 21, 100 22.8' fill='none' stroke='%2322408f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 0% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size .5s var(--ease-out) .12s;
+  }
+  .ing__box:checked ~ .ing__item .ing__text { background-size: 100% 100%; }
+
+  .ing__step {
+    grid-column: 3;
+    font-size: .875rem;
+    line-height: var(--rl);
+    color: var(--ink-2);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .ing__step:hover { color: var(--pen); text-decoration: underline; }
+  .ing__step b { font-weight: 600; color: var(--ink); }
+  .ing__step:hover b { color: var(--pen); }
+
+  .done-note {
+    font-family: var(--hand);
+    color: var(--pen);
+    font-size: 1.85rem;
+    line-height: var(--rl);
+    margin: 0;
+    min-height: var(--rl);
+    padding-left: calc(34px + .5rem);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .done-note.is-on { opacity: 1; }
+
+  /* ---------- section headings on the counter ---------- */
+  .counter-head { scroll-margin-top: 24px; margin: clamp(56px, 9vw, 104px) 0 clamp(20px, 3vw, 32px); max-width: 62ch; }
+  .counter-head h2 {
+    margin: 0;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    font-weight: 800;
+    font-stretch: 122%;
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .counter-head p { margin: .7rem 0 0; color: #3d434b; max-width: 60ch; text-wrap: pretty; }
+
+  /* ---------- method ---------- */
+  .method { padding: clamp(10px, 2vw, 20px) clamp(18px, 4vw, 52px); }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step {
+    display: grid;
+    grid-template-columns: 68px minmax(0, .85fr) minmax(0, 1.25fr);
+    gap: .25rem clamp(16px, 3vw, 40px);
+    padding: clamp(22px, 3vw, 32px) 0;
+    border-top: 1px solid #e3e7ea;
+    scroll-margin-top: 24px;
+  }
+  .step:first-child { border-top: 0; }
+
+  .step__num {
+    position: relative;
+    width: 56px; height: 56px;
+    display: grid; place-items: center;
+    font-family: var(--hand);
+    color: var(--pen);
+    font-size: 3.1rem;
+    line-height: 1;
+    margin-top: -6px;
+  }
+  .step__num span { position: relative; top: 2px; }
+  .step__num svg { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); overflow: visible; }
+  .step__num path {
+    fill: none; stroke: var(--pen); stroke-width: 2.2; stroke-linecap: round;
+    stroke-dasharray: 220; stroke-dashoffset: 220;
+    transition: stroke-dashoffset .7s var(--ease-out);
+  }
+  .step.is-current .step__num path, .step:target .step__num path { stroke-dashoffset: 0; }
+
+  .step__title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 650;
+    font-stretch: 100%;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+  .step__yield {
+    margin: .35rem 0 0;
+    font-family: var(--hand);
+    color: var(--pen);
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+  .step__body { min-width: 0; max-width: 62ch; }
+  .step__body p { margin: 0 0 .75em; text-wrap: pretty; }
+  .step__body p:last-child { margin-bottom: 0; }
+  .step__body blockquote {
+    margin: .2em 0 .75em;
+    padding: 0;
+    font-family: var(--hand);
+    color: var(--pen);
+    font-size: 1.9rem;
+    line-height: 1.1;
+  }
+
+  .stamp {
+    display: inline-block;
+    margin-left: .35rem;
+    padding: .05rem .45rem .1rem;
+    border: 2px solid var(--tomato);
+    border-radius: 4px;
+    color: var(--tomato-ink);
+    font-size: .8125rem;
+    font-weight: 800;
+    font-stretch: 118%;
+    letter-spacing: .02em;
+    line-height: 1.3;
+    transform: rotate(-3deg);
+    vertical-align: .15em;
+    white-space: nowrap;
+  }
+
+  /* ---------- test kitchen ---------- */
+  .cards {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: clamp(20px, 3vw, 34px);
+  }
+  .cards > li { display: flex; min-width: 0; }
+  .cards > li:nth-child(3n+1) .rcard { transform: rotate(-.5deg); }
+  .cards > li:nth-child(3n+2) .rcard { transform: rotate(.35deg); }
+  .cards > li:nth-child(3n) .rcard { transform: rotate(-.2deg); }
+
+  .rcard {
+    flex: 1;
+    display: flex; flex-direction: column;
+    min-width: 0;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    border-radius: 3px;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 18px 0 20px;
+    position: relative;
+    transition: box-shadow .25s ease, transform .25s var(--ease-out);
+  }
+  a.rcard:hover { box-shadow: 0 2px 2px rgba(35,45,58,.10), 0 22px 36px -14px rgba(35,45,58,.42); }
+  .rcard__top {
+    /* the red line at the top of every index card sits under the title */
+    display: flex; justify-content: space-between; align-items: baseline; gap: .25rem .75rem;
+    flex-wrap: wrap;
+    padding: 0 22px 10px;
+    border-bottom: 2px solid #df7a72;
+  }
+  .rcard > :not(.rcard__top):not(.stamp86) { margin-left: 22px; margin-right: 22px; }
+  .rcard h3 {
+    margin: 0;
+    font-family: var(--hand);
+    font-weight: 400;
+    color: var(--pen);
+    font-size: 2.3rem;
+    line-height: 1;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  a.rcard:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .12em; }
+  .rcard__year { font-size: .8125rem; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rcard__desc { margin: 16px 0 14px; font-size: .96875rem; line-height: 1.55; overflow-wrap: break-word; }
+  .rcard__desc code { font-size: .9em; background: #eef2f6; padding: .05em .3em; border-radius: 3px; }
+  .rcard__contains { margin: auto 0 0; font-size: .8125rem; color: var(--ink-2); line-height: 1.45; }
+  .rcard__contains b { color: var(--ink); font-weight: 700; }
+  .rcard__where { margin: 10px 0 0; font-family: var(--hand); color: var(--pen); font-size: 1.6rem; line-height: 1; }
+  .rcard__note {
+    display: inline-block; margin-left: .35rem;
+    font-family: var(--hand); color: var(--tomato-ink); font-size: 1.45rem; line-height: 1;
+    transform: rotate(-5deg);
+  }
+  .rcard__top > div { min-width: 0; }
+
+  /* ---------- 86'd ---------- */
+  .eighty { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  .rcard--86 { padding-top: 22px; }
+  .rcard__shot {
+    position: relative;
+    margin: 0 0 16px;
+    background: #fff;
+    padding: 7px;
+    box-shadow: 0 1px 2px rgba(35,45,58,.16);
+    transform: rotate(-1deg);
+  }
+  .rcard__shot img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1043; object-fit: cover; filter: grayscale(.35) contrast(.97); }
+  .rcard--86 .rcard__shot .tape { left: 18%; transform: rotate(-8deg); }
+  .rcard--86 .stamp86 {
+    position: absolute; right: 18px; top: 18px;
+    padding: .1rem .55rem .15rem;
+    border: 3px solid var(--tomato);
+    border-radius: 6px;
+    color: var(--tomato-ink);
+    background: rgba(253,253,251,.9);
+    font-size: 1.6rem; font-weight: 900; font-stretch: 125%;
+    letter-spacing: -.01em;
+    line-height: 1.1;
+    transform: rotate(8deg);
+  }
+  .rcard--86 h3 { text-decoration-color: var(--tomato); }
+
+  /* ---------- questions for the chef ---------- */
+  .chef {
+    margin: clamp(56px, 9vw, 104px) 0 0;
+    padding: clamp(24px, 4vw, 44px) clamp(18px, 4vw, 52px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem 2rem;
+    align-items: end;
+  }
+  .chef h2 { margin: 0 0 .4rem; font-size: 1.5rem; font-weight: 750; font-stretch: 118%; letter-spacing: -.015em; }
+  .chef p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+  .chef__mail { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem !important; }
+  .chef__mail a.mail { font-family: var(--hand); font-size: 2.3rem; line-height: 1; overflow-wrap: anywhere; }
+  .btn {
+    font: inherit;
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--pen);
+    background: var(--card);
+    border: 1.5px solid var(--pen);
+    border-radius: 4px;
+    padding: .45rem .85rem;
+    min-height: 40px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: .45rem;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .btn:hover { background: var(--pen); color: var(--card); }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .btn .i-check { display: none; }
+  .btn.is-copied .i-copy { display: none; }
+  .btn.is-copied .i-check { display: block; }
+  .chef__links { display: flex; flex-direction: column; gap: .5rem; align-items: flex-end; text-align: right; }
+
+  footer.site-foot { padding: 28px 0 56px; color: #3d434b; font-size: .875rem; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 30;
+    transform: translate(-50%, 16px);
+    background: var(--card);
+    color: var(--pen);
+    font-family: var(--hand);
+    font-size: 1.7rem;
+    line-height: 1;
+    padding: .55rem 1.1rem .5rem;
+    border-radius: 3px;
+    box-shadow: var(--shadow);
+    border-top: 2px solid var(--tomato);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .3s var(--ease-out);
+  }
+  .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+  .gallery-link {
+    display: inline-block;
+    margin-top: .5rem;
+    background: var(--ink); color: var(--card);
+    font-size: .8125rem; font-weight: 600;
+    padding: .5rem .8rem;
+    border-radius: 4px;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+  }
+  .gallery-link:hover { background: var(--pen); }
+  @media (min-width: 1400px) {
+    .gallery-link { position: fixed; right: 16px; bottom: 16px; z-index: 25; margin: 0; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px) {
+    .ruled { grid-template-columns: 1fr; }
+    .headnote { max-width: none; margin-bottom: var(--rl) !important; }
+    .step { grid-template-columns: 52px minmax(0, 1fr); }
+    .step__body { grid-column: 2; margin-top: .6rem; }
+    .chef { grid-template-columns: 1fr; }
+    .chef__links { align-items: flex-start; text-align: left; }
+  }
+  @media (max-width: 600px) {
+    .front__head { grid-template-columns: 1fr; }
+    .photo { position: absolute; right: 14px; top: -18px; width: 96px; padding: 5px 5px 6px; }
+    .photo .tape { width: 48px; height: 16px; top: -8px; }
+    .title__row { padding-right: 96px; }
+    .title__name { flex-basis: 100%; }
+    .fields { grid-template-columns: 1fr; }
+    .ing { grid-template-columns: 34px minmax(0, 1fr); }
+    .ing__step { grid-column: 2; }
+    .step__num { width: 44px; height: 44px; font-size: 2.6rem; }
+    .cards > li:nth-child(n) .rcard { transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#ingredients">Skip to the ingredients</a>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- front of the card -->
+    <article class="paper front" aria-labelledby="recipe-title">
+      <div class="front__head">
+        <div>
+          <h1 class="title" id="recipe-title">
+            <span class="title__row">
+              <span class="label">Recipe for</span>
+              <span class="title__name hand">Steven Rogers</span>
+            </span>
+          </h1>
+          <dl class="fields">
+            <div class="field"><dt class="label">From the kitchen of</dt><dd>steven, new york city</dd></div>
+            <div class="field"><dt class="label">Serves</dt><dd>4</dd></div>
+            <div class="field"><dt class="label">Prep time</dt><dd>since high school</dd></div>
+            <div class="field"><dt class="label">Cook time</dt><dd>ongoing</dd></div>
+          </dl>
+        </div>
+        <figure class="photo">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="/pr/24/static/img/photo.jpg" alt="Steven Rogers" width="184" height="184" fetchpriority="high">
+        </figure>
+      </div>
+
+      <div class="margin-line" aria-hidden="true"></div>
+
+      <div class="ruled">
+        <p class="headnote">a family recipe. one husband + dad, a <s>software engineer</s> builder, and a pantry of unrelated, wacky hobbies. works best at the intersection of code &amp; craft. do not substitute.</p>
+
+        <section id="ingredients" aria-labelledby="ing-title">
+          <div class="ing-head">
+            <h2 id="ing-title">Ingredients</h2>
+            <span class="tally" aria-live="polite"><span data-tally>0</span> of 6 checked off</span>
+          </div>
+          <ul class="ings">
+            <li class="ing">
+              <input class="ing__box" type="checkbox" id="chk-husband" data-role="husband">
+              <svg class="ing__tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 17.5 L13 23.5 L27 6"/></svg>
+              <label class="ing__item" for="chk-husband"><span class="ing__text">1 high school sweetheart + 2 lovable tornadoes</span></label>
+              <a class="ing__step" href="#husband" data-role="husband"><b>husband + dad</b>, step&nbsp;1</a>
+            </li>
+            <li class="ing">
+              <input class="ing__box" type="checkbox" id="chk-builder" data-role="builder">
+              <svg class="ing__tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 17.5 L13 23.5 L27 6"/></svg>
+              <label class="ing__item" for="chk-builder"><span class="ing__text">9 side projects, plus 2 that didn&rsquo;t make it</span></label>
+              <a class="ing__step" href="#builder" data-role="builder"><b>builder</b>, step&nbsp;2</a>
+            </li>
+            <li class="ing">
+              <input class="ing__box" type="checkbox" id="chk-sommelier" data-role="sommelier">
+              <svg class="ing__tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 17.5 L13 23.5 L27 6"/></svg>
+              <label class="ing__item" for="chk-sommelier"><span class="ing__text">1 sommelier pin (Court of Master Sommeliers, Dec 2019)</span></label>
+              <a class="ing__step" href="#sommelier" data-role="sommelier"><b>sommelier</b>, step&nbsp;3</a>
+            </li>
+            <li class="ing">
+              <input class="ing__box" type="checkbox" id="chk-marathoner" data-role="marathoner">
+              <svg class="ing__tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 17.5 L13 23.5 L27 6"/></svg>
+              <label class="ing__item" for="chk-marathoner"><span class="ing__text">26.2 miles, regrettably</span></label>
+              <a class="ing__step" href="#marathoner" data-role="marathoner"><b>marathoner</b>, step&nbsp;4</a>
+            </li>
+            <li class="ing">
+              <input class="ing__box" type="checkbox" id="chk-chef" data-role="chef">
+              <svg class="ing__tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 17.5 L13 23.5 L27 6"/></svg>
+              <label class="ing__item" for="chk-chef"><span class="ing__text">1 culinary school, maybe one day</span></label>
+              <a class="ing__step" href="#chef" data-role="chef"><b>chef</b>, step&nbsp;5</a>
+            </li>
+            <li class="ing">
+              <input class="ing__box" type="checkbox" id="chk-blimp-pilot" data-role="blimp-pilot">
+              <svg class="ing__tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 17.5 L13 23.5 L27 6"/></svg>
+              <label class="ing__item" for="chk-blimp-pilot"><span class="ing__text">1 blimp license, still sourcing</span></label>
+              <a class="ing__step" href="#blimp-pilot" data-role="blimp-pilot"><b>blimp pilot</b>, step&nbsp;6</a>
+            </li>
+          </ul>
+          <p class="done-note" data-done aria-live="polite"></p>
+        </section>
+      </div>
+    </article>
+
+    <!-- method -->
+    <header class="counter-head">
+      <h2 id="method-title">Method</h2>
+      <p>six steps, roughly in the order they happened. the last two are still in the oven.</p>
+    </header>
+
+    <section class="paper method" aria-labelledby="method-title">
+      <ol class="steps">
+        <li class="step" id="husband">
+          <div class="step__num" aria-hidden="true"><span>1</span><svg viewBox="0 0 68 68"><path d="M38 6 C 18 4, 5 18, 7 36 C 9 54, 26 63, 42 60 C 58 57, 65 41, 61 25 C 58 13, 46 6, 30 8"/></svg></div>
+          <div>
+            <h3 class="step__title">Start with high school sweethearts. Add two lovable tornadoes.</h3>
+            <p class="step__yield">yields one husband + dad</p>
+          </div>
+          <div class="step__body">
+            <p>stir constantly; the tornadoes will not settle. this is the base of the whole recipe and nothing else on the card works without it.</p>
+            <p>two lessons learned at this step: 1) patience, 2) black coffee, and 3) off-by-one errors.</p>
+          </div>
+        </li>
+
+        <li class="step" id="builder">
+          <div class="step__num" aria-hidden="true"><span>2</span><svg viewBox="0 0 68 68"><path d="M38 6 C 18 4, 5 18, 7 36 C 9 54, 26 63, 42 60 C 58 57, 65 41, 61 25 C 58 13, 46 6, 30 8"/></svg></div>
+          <div>
+            <h3 class="step__title">Fold in a software engineer by trade, a builder at heart.</h3>
+            <p class="step__yield">yields one builder</p>
+          </div>
+          <div class="step__body">
+            <p>historically: more ideas than time. now: the same 😅 but agentic tools sure have closed the gap.</p>
+            <p>everything that came out of this step is laid out in <a href="#test-kitchen">the test kitchen</a>, below, along with the ones that were <a href="#eighty-sixed">86&rsquo;d</a>.</p>
+          </div>
+        </li>
+
+        <li class="step" id="sommelier">
+          <div class="step__num" aria-hidden="true"><span>3</span><svg viewBox="0 0 68 68"><path d="M38 6 C 18 4, 5 18, 7 36 C 9 54, 26 63, 42 60 C 58 57, 65 41, 61 25 C 58 13, 46 6, 30 8"/></svg></div>
+          <div>
+            <h3 class="step__title">Pour something with terroir. Let it breathe.</h3>
+            <p class="step__yield">yields one sommelier</p>
+          </div>
+          <div class="step__body">
+            <p>old school farming, centuries of tradition and craftsmanship &mdash; and the final product&rsquo;s enjoyment doesn&rsquo;t hurt either.</p>
+            <p>Court of Master Sommeliers certified in December 2019. wacky hobby numero uno.</p>
+          </div>
+        </li>
+
+        <li class="step" id="marathoner">
+          <div class="step__num" aria-hidden="true"><span>4</span><svg viewBox="0 0 68 68"><path d="M38 6 C 18 4, 5 18, 7 36 C 9 54, 26 63, 42 60 C 58 57, 65 41, 61 25 C 58 13, 46 6, 30 8"/></svg></div>
+          <div>
+            <h3 class="step__title">Reduce from couch, to 5k, to 26.2 awful miles.</h3>
+            <p class="step__yield">yields one marathoner (not a runner)</p>
+          </div>
+          <div class="step__body">
+            <p>wacky hobby #2 started with</p>
+            <blockquote><p>&ldquo;I&rsquo;m going to run the NYC marathon&rdquo;</p></blockquote>
+            <p>and ended with unfortunately actually doing it. proudly finished in November 2025. marathoner ✅, but still not a runner.</p>
+          </div>
+        </li>
+
+        <li class="step" id="chef">
+          <div class="step__num" aria-hidden="true"><span>5</span><svg viewBox="0 0 68 68"><path d="M38 6 C 18 4, 5 18, 7 36 C 9 54, 26 63, 42 60 C 58 57, 65 41, 61 25 C 58 13, 46 6, 30 8"/></svg></div>
+          <div>
+            <h3 class="step__title">Rest, covered, until culinary school. <span class="stamp">On order</span></h3>
+            <p class="step__yield">yields one chef, eventually</p>
+          </div>
+          <div class="step__body">
+            <p>culinary school <s>coming soon</s> maybe one day. until then, this card is the closest thing to a menu.</p>
+          </div>
+        </li>
+
+        <li class="step" id="blimp-pilot">
+          <div class="step__num" aria-hidden="true"><span>6</span><svg viewBox="0 0 68 68"><path d="M38 6 C 18 4, 5 18, 7 36 C 9 54, 26 63, 42 60 C 58 57, 65 41, 61 25 C 58 13, 46 6, 30 8"/></svg></div>
+          <div>
+            <h3 class="step__title">Garnish with one blimp. <span class="stamp">On order</span></h3>
+            <p class="step__yield">yields one blimp pilot, pending</p>
+          </div>
+          <div class="step__body">
+            <p>i think this would be super awesome. the supplier is still being sourced: if you have a connection to teachers or certification programs, please <a href="mailto:contact@spxrogers.com?subject=blimp%20lessons">reach out</a>.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- test kitchen -->
+    <header class="counter-head" id="test-kitchen">
+      <h2>From the test kitchen</h2>
+      <p>step 2, plated. 9 side projects that made it out of the kitchen, each with its own card. allergens listed at the bottom.</p>
+    </header>
+
+    <ul class="cards">
+      
+      
+      <li>
+        
+        
+        <a class="rcard" href="https://agentsync.cc?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">
+        <div class="rcard__top">
+          <div><h3 translate="no">agentsync</h3></div>
+          <span class="rcard__year">tested 2026</span>
+        </div>
+        <p class="rcard__desc">CLI utility to define agentic harness (Claude Code, Codex, Cursor, and more!) skills, MCPs, memories, and configuration <strong>once</strong> and apply to all of your tools.</p>
+        <p class="rcard__contains"><b>Contains:</b> golang, cli, homebrew, ai</p>
+        <p class="rcard__where">served at agentsync.cc</p>
+      </a>
+        
+      </li>
+      
+      
+      <li>
+        
+        
+        <a class="rcard" href="https://github.com/spxrogers/kitchen?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">
+        <div class="rcard__top">
+          <div><h3 translate="no">kitchen <span class="rcard__note">(yes, really)</span></h3></div>
+          <span class="rcard__year">tested 2026</span>
+        </div>
+        <p class="rcard__desc">CLI interface to manage concurrent and background AI agent conversations at a conductor&lt;&gt;orchestra interaction. Specced and designed, but then <code>claude agents</code> released and the value proposition evaporated.</p>
+        <p class="rcard__contains"><b>Contains:</b> cli, ai</p>
+        <p class="rcard__where">served at github.com</p>
+      </a>
+        
+      </li>
+      
+      
+      <li>
+        
+        
+        <a class="rcard" href="https://clockdown.us?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">
+        <div class="rcard__top">
+          <div><h3 translate="no">clockdown</h3></div>
+          <span class="rcard__year">tested 2026</span>
+        </div>
+        <p class="rcard__desc">SPA for clean, modern, and social-first countdown timers. inspired by googling and looking for one and they all were AWFUL. clockdown removes the bloat, brushes a party vibe, and gives a clean countdown for your friends, family, and guests.</p>
+        <p class="rcard__contains"><b>Contains:</b> HTML, JS, GH Pages</p>
+        <p class="rcard__where">served at clockdown.us</p>
+      </a>
+        
+      </li>
+      
+      
+      <li>
+        
+        
+        <a class="rcard" href="https://ouratoolkit.com?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">
+        <div class="rcard__top">
+          <div><h3 translate="no">oura-toolkit</h3></div>
+          <span class="rcard__year">tested 2026</span>
+        </div>
+        <p class="rcard__desc">Your Oura Ring data, everywhere you work: a fast Rust CLI (<code>oura</code>), a local MCP server for AI assistants, a Claude plugin with wellness skills, and generated SDK clients. Data stays local, always privacy first.</p>
+        <p class="rcard__contains"><b>Contains:</b> oura, rust, cli, homebrew, ai, mcp, plugin, npm</p>
+        <p class="rcard__where">served at ouratoolkit.com</p>
+      </a>
+        
+      </li>
+      
+      
+      <li>
+        
+        
+        <a class="rcard" href="https://tidytick.com?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">
+        <div class="rcard__top">
+          <div><h3 translate="no">tidytick</h3></div>
+          <span class="rcard__year">tested 2026</span>
+        </div>
+        <p class="rcard__desc">Web application to redefine the TODO list anchored around keeping someone with many spinning plates on top of the ball and letting them know what is overdue, not the world of what could get done.</p>
+        <p class="rcard__contains"><b>Contains:</b> react, node, grpc, serverless, vercel, postgres</p>
+        <p class="rcard__where">served at tidytick.com</p>
+      </a>
+        
+      </li>
+      
+      
+      <li>
+        
+        
+        <a class="rcard" href="https://calmkidstv.com?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">
+        <div class="rcard__top">
+          <div><h3 translate="no">calmkidstv</h3></div>
+          <span class="rcard__year">tested 2026</span>
+        </div>
+        <p class="rcard__desc">A rotten tomatoes adjacent web tool that focuses on age appropriate children programming. because who knew modern day television is often actively harmful for development? 🤡</p>
+        <p class="rcard__contains"><b>Contains:</b> react, node, grpc, serverless, vercel, postgres</p>
+        <p class="rcard__where">served at calmkidstv.com</p>
+      </a>
+        
+      </li>
+      
+      
+      <li>
+        
+        <div class="rcard">
+        <div class="rcard__top">
+          <div><h3 translate="no">spxTA</h3></div>
+          <span class="rcard__year">tested 2022</span>
+        </div>
+        <p class="rcard__desc">A <a href='https://spxta.spxrogers.com/' target='_blank' rel='noopener'>REST API</a> wrapping the NYC MTA public gRPC API to create custom arrival profiles. This ultimately was consumed on an ESP32 microcontroller connected to a 1602 LCD display to create a personal MTA departure sign in my old UWS apartment so I could always leave for my commute at the most optimal time. My BC / 1 downtown train <a href='https://spxta.spxrogers.com/api/v1/clock/v1/spx01?pretty=1' target='_blank' rel='noopener'>profile JSON</a>.</p>
+        <p class="rcard__contains"><b>Contains:</b> react, nextjs, node, vercel, grpc</p>
+        
+      </div>
+        
+      </li>
+      
+      
+      <li>
+        
+        <div class="rcard">
+        <div class="rcard__top">
+          <div><h3 translate="no">ouracircle</h3></div>
+          <span class="rcard__year">tested 2022</span>
+        </div>
+        <p class="rcard__desc">An <a href='https://ouracircle.com' target='_blank' rel='noopener'>SMS-based social circle network</a> for <a href='https://ouraring.com' target='_blank' rel='noopener'>Oura Ring</a> users. Create circles, share your daily scores, and create friendly competition around biometric health data. Project was sunset after Oura launched a first-party <a href='https://ouraring.com/blog/introducing-oura-circles' target='_blank' rel='noopener'>Circles feature</a> ... called exactly the same thing 🤣 the following summer.</p>
+        <p class="rcard__contains"><b>Contains:</b> react, nextjs, serverless, prisma, vercel, planetscale</p>
+        
+      </div>
+        
+      </li>
+      
+      
+      <li>
+        
+        <div class="rcard">
+        <div class="rcard__top">
+          <div><h3 translate="no">Swift OSS iOS Libraries</h3></div>
+          <span class="rcard__year">tested 2016</span>
+        </div>
+        <p class="rcard__desc"><a href='https://github.com/spxrogers/Moya-Gloss' target='_blank' rel='noopener'>spxrogers/Moya-Gloss</a> and <a href='https://github.com/spxrogers/Alamofire-Gloss' target='_blank' rel='noopener'>spxrogers/Alamofire-Gloss</a> &mdash; two libraries adding serialization and deserialization bindings to strongly type your Swift async boundaries.</p>
+        <p class="rcard__contains"><b>Contains:</b> swift, iOS, reactive programming, alamofire</p>
+        
+      </div>
+        
+      </li>
+      
+    </ul>
+
+    
+    <header class="counter-head" id="eighty-sixed">
+      <h2>86&rsquo;d</h2>
+      <p>kitchen slang for &ldquo;off the menu.&rdquo; tiny startups that got built and shipped, then never found their audience. gone, but not forgotten.</p>
+    </header>
+
+    <ul class="cards eighty">
+      
+      <li>
+        <a class="rcard rcard--86" href="/pr/24/farewell/rekall/">
+          <figure class="rcard__shot">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="/pr/24/static/img/farewell/rekall/landing.webp" alt="" width="1600" height="1043" loading="lazy">
+          </figure>
+          <span class="stamp86" aria-hidden="true">86&rsquo;d</span>
+          <div class="rcard__top">
+            <h3 translate="no">ReKall</h3>
+            <span class="rcard__year">on the menu 2016</span>
+          </div>
+          <p class="rcard__desc">An iOS app and web portal for leaving your loved ones answers: the alarm code, the vet, the bills, handed to the people you pick only if you stop answering.</p>
+          <p class="rcard__contains"><b>Contains:</b> golang, gin, iOS, swift, stripe, aws</p>
+          <p class="rcard__where">read the whole story</p>
+        </a>
+      </li>
+      
+      <li>
+        <a class="rcard rcard--86" href="/pr/24/farewell/teacher-drawer/">
+          <figure class="rcard__shot">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="/pr/24/static/img/farewell/teacher-drawer/landing.webp" alt="" width="1600" height="1043" loading="lazy">
+          </figure>
+          <span class="stamp86" aria-hidden="true">86&rsquo;d</span>
+          <div class="rcard__top">
+            <h3 translate="no">Teacher Drawer</h3>
+            <span class="rcard__year">on the menu 2017</span>
+          </div>
+          <p class="rcard__desc">Classroom wish lists for teachers. Parents subscribe to a teacher&rsquo;s drawer, buy what&rsquo;s needed on Amazon or Walmart, and ship it to school or send it in with their kid.</p>
+          <p class="rcard__contains"><b>Contains:</b> golang, gin, react, redux, typescript</p>
+          <p class="rcard__where">read the whole story</p>
+        </a>
+      </li>
+      
+    </ul>
+    
+
+    <!-- contact -->
+    <section class="paper chef" aria-labelledby="chef-title">
+      <div>
+        <h2 id="chef-title">Questions for the chef</h2>
+        <p>substitutions, wine pairings, blimp instructors, or anything else on this card.</p>
+        <p class="chef__mail">
+          <a class="mail" href="mailto:contact@spxrogers.com">contact@spxrogers.com</a>
+          <button type="button" class="btn" data-copy="contact@spxrogers.com">
+            <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span data-copy-label>Copy email</span>
+          </button>
+        </p>
+      </div>
+      <div class="chef__links">
+        <a href="/pr/24/static/file/resume.pdf">Résumé (PDF)</a>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <p>a house recipe from the kitchen of Steven Rogers. no blimps were harmed.</p>
+      <a class="gallery-link" href="/pr/24/redesigns/">Redesign gallery</a>
+    </footer>
+  </div>
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.ing__box'));
+  var tallyEl = document.querySelector('[data-tally]');
+  var doneEl = document.querySelector('[data-done]');
+  var roles = boxes.map(function (b) { return b.getAttribute('data-role'); });
+
+  function updateTally() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    tallyEl.textContent = n;
+    if (n === boxes.length) {
+      doneEl.textContent = 'mise en place. yes, chef.';
+      doneEl.classList.add('is-on');
+    } else {
+      doneEl.classList.remove('is-on');
+      doneEl.textContent = '';
+    }
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', updateTally); });
+
+  function setParam(role) {
+    if (!window.history || !window.history.replaceState) return;
+    var url = new URL(window.location.href);
+    if (role) url.searchParams.set('t', role); else url.searchParams.delete('t');
+    url.hash = '';
+    window.history.replaceState(null, '', url.toString());
+  }
+
+  function markCurrent(role) {
+    document.querySelectorAll('.step.is-current').forEach(function (s) { s.classList.remove('is-current'); });
+    var step = document.getElementById(role);
+    if (step) step.classList.add('is-current');
+    return step;
+  }
+
+  function goToStep(role, focus) {
+    var step = markCurrent(role);
+    if (!step) return;
+    step.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (focus) {
+      var title = step.querySelector('.step__title');
+      title.setAttribute('tabindex', '-1');
+      title.focus({ preventScroll: true });
+    }
+  }
+
+  // "step N" links: jump to the step, circle its number, and reflect it in ?t=
+  document.querySelectorAll('.ing__step').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var role = a.getAttribute('data-role');
+      setParam(role);
+      goToStep(role, true);
+    });
+  });
+
+  // Deep link: ?t=<role> checks that ingredient off and opens its step.
+  var t = new URLSearchParams(window.location.search).get('t');
+  if (t) {
+    t = t.toLowerCase();
+    var i = roles.indexOf(t);
+    if (i > -1) {
+      boxes[i].checked = true;
+      updateTally();
+      setParam(t);
+      // let fonts settle before measuring the scroll target
+      var go = function () { goToStep(t, false); };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else window.addEventListener('load', go);
+    }
+  }
+})();
+
+(function () {
+  var btn = document.querySelector('[data-copy]');
+  var label = btn && btn.querySelector('[data-copy-label]');
+  var toast = document.querySelector('.toast');
+  if (!btn) return;
+  var t1, t2;
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (err) { reject(err); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  function show(msg) {
+    toast.textContent = msg;
+    toast.classList.add('is-visible');
+    clearTimeout(t1);
+    t1 = setTimeout(function () { toast.classList.remove('is-visible'); }, 3000);
+  }
+
+  btn.addEventListener('click', function () {
+    copy(btn.getAttribute('data-copy')).then(function () {
+      btn.classList.add('is-copied');
+      label.textContent = 'Copied';
+      show('email copied. yes, chef.');
+      clearTimeout(t2);
+      t2 = setTimeout(function () { btn.classList.remove('is-copied'); label.textContent = 'Copy email'; }, 8000);
+    }, function () {
+      show('copy failed. select the address to copy it.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
