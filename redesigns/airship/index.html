@@ -109,6 +109,7 @@ permalink: /redesigns/airship/
     h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
     p { text-wrap: pretty; }
 
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .skip {
       position: absolute; left: 16px; top: -100px; z-index: 100;
       background: var(--paper); color: var(--ink); padding: 10px 16px; border-radius: var(--radius);
@@ -570,7 +571,7 @@ permalink: /redesigns/airship/
       <div class="sheet">
         <header class="leg-head">
           <h2 id="h-builder" tabindex="-1">builder</h2>
-          <span class="fixtag"><svg class="wpt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><b>SHIPS</b> cross at <span class="at">2500</span></span>
+          <span class="fixtag"><svg class="wpt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><b>SHIPS</b> cross at <span class="at">2500</span><span class="visually-hidden"> feet</span></span>
         </header>
         <p class="lead-big">software engineer by trade, but a <strong>builder</strong> at heart. historically; more ideas than time. now; the same 😅 but agentic tools sure have closed the gap.</p>
 
@@ -636,7 +637,7 @@ permalink: /redesigns/airship/
       <div class="sheet">
         <header class="leg-head">
           <h2 id="h-sommelier" tabindex="-1">sommelier</h2>
-          <span class="fixtag"><svg class="wpt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><b>CORKS</b> cross at <span class="at">2000</span></span>
+          <span class="fixtag"><svg class="wpt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><b>CORKS</b> cross at <span class="at">2000</span><span class="visually-hidden"> feet</span></span>
         </header>
         <p>terroir, old school farming, and centuries of tradition and craftsmanship. the final product&rsquo;s enjoyment doesn&rsquo;t hurt either!</p>
         <p>Court of Master Sommeliers certified in December 2019.</p>
@@ -649,7 +650,7 @@ permalink: /redesigns/airship/
       <div class="sheet">
         <header class="leg-head">
           <h2 id="h-marathoner" tabindex="-1">marathoner</h2>
-          <span class="fixtag"><svg class="wpt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><b>MILES</b> cross at <span class="at">1500</span></span>
+          <span class="fixtag"><svg class="wpt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><b>MILES</b> cross at <span class="at">1500</span><span class="visually-hidden"> feet</span></span>
         </header>
         <p>from couch to 5k to&hellip; 26.2 awful miles. wacky hobby #2 started with</p>
         <blockquote><em>&ldquo;I&rsquo;m going to run the NYC marathon&rdquo;</em></blockquote>
@@ -663,7 +664,7 @@ permalink: /redesigns/airship/
       <div class="sheet">
         <header class="leg-head">
           <h2 id="h-chef" tabindex="-1">chef <span class="soon">coming soon</span></h2>
-          <span class="fixtag"><svg class="wpt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><b>SAUTE</b> cross at <span class="at">1000</span></span>
+          <span class="fixtag"><svg class="wpt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><b>SAUTE</b> cross at <span class="at">1000</span><span class="visually-hidden"> feet</span></span>
         </header>
         <p>culinary school <s>coming soon</s> maybe one day.</p>
         <p class="pen">flight plan filed. departure time: to be determined.</p>
@@ -729,7 +730,7 @@ permalink: /redesigns/airship/
 
   <footer class="landing">
     <svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="currentColor" d="M0 120V84h40V70h28v14h22V52h34v32h18V60h26v24h30V40h14V26h10v14h14v44h26V66h36v18h20V48h30v36h24V74h40V56h22V30h8V16h6v14h8v26h22v28h34V62h28v22h26V44h40v40h18V70h30v14h34V54h24v30h20V36h12V22h10v14h12v48h30V68h28v16h36V50h26v34h22V72h34v12h24V58h30v26h26V46h20v38h30V64h32v20h24V76h30v8h22V60h26v24h30v36z"/>
+      <path fill="currentColor" d="M0 120V84h40V70h28v14h22V52h34v32h18V60h26v24h30V40h14V26h10v14h14v44h26V66h36v18h20V48h30v36h24V74h40V56h22V30h8V16h6v14h8v26h22v28h34V62h28v22h26V44h40v40h18V70h30v14h34V54h24v30h20V36h12V22h10v14h12v48h30V68h28v16h36V50h26v34h22V72h34v12h24V58h30v26h26V46h20v38h30V64h32v20h24V76h30v8h22V60h26v24h30V58h34v26h28V40h12V28h8v12h14v44h40V64h30v20h38V120z"/>
       <g fill="#F1C04A" opacity="0.85">
         <rect x="140" y="66" width="4" height="5"/><rect x="152" y="80" width="4" height="5"/><rect x="236" y="54" width="4" height="5"/><rect x="420" y="40" width="4" height="5"/><rect x="430" y="64" width="4" height="5"/><rect x="602" y="58" width="4" height="5"/><rect x="760" y="44" width="4" height="5"/><rect x="772" y="60" width="4" height="5"/><rect x="934" y="46" width="4" height="5"/><rect x="1100" y="62" width="4" height="5"/><rect x="1262" y="52" width="4" height="5"/><rect x="1380" y="70" width="4" height="5"/>
       </g>
@@ -753,10 +754,6 @@ permalink: /redesigns/airship/
   </footer>
 
   <div class="toast" role="status" aria-live="polite"></div>
-
-  <style>
-    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  </style>
 
   <script>
   (function () {
@@ -802,7 +799,7 @@ permalink: /redesigns/airship/
       vh = window.innerHeight;
       maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
       anchorY = anchors.map(function (el) { return el.getBoundingClientRect().top + window.scrollY; });
-      anchorY[0] = 0;
+      anchorY[0] = vh * 0.42;
       // where the airship should hover when moored: just above the skyline at max scroll
       var landing = document.querySelector('.landing');
       var shipH = ship.getBoundingClientRect().height || 80;

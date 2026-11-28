@@ -196,7 +196,7 @@ main > section, .closing{position:relative; min-height:calc(var(--h,1) * 100svh)
 .work.is-live .chapter.is-active .chapter__desc,.work.is-live .chapter.is-active .chapter__meta{display:flex}
 .work.is-live .chapter.is-active .chapter__desc{display:block}
 .work.is-live .chapter:not(.is-active) .chapter__h{color:var(--muted)}
-.work.is-live .chapter__frame{grid-column:7 / span 6; grid-row:1 / -1; margin:0; align-self:start; height:440px; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity 260ms var(--ease), transform 260ms var(--ease), visibility 0s linear 260ms}
+.work.is-live .chapter__frame{grid-column:7 / span 6; grid-row:1 / -1; margin:0; align-self:start; height:420px; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity 260ms var(--ease), transform 260ms var(--ease), visibility 0s linear 260ms}
 .work.is-live .chapter.is-active .chapter__frame{opacity:1; visibility:visible; transform:none; transition:opacity 260ms var(--ease), transform 260ms var(--ease), visibility 0s}
 @media (hover:hover) and (pointer:fine){ .work.is-live .chapter:not(.is-active) .chapter__btn:hover{color:var(--ink)} }
 
@@ -207,7 +207,7 @@ main > section, .closing{position:relative; min-height:calc(var(--h,1) * 100svh)
 .dots i{width:10px; height:10px; border-radius:50%; background:#4a4840; display:block}
 .window__title{flex:1; text-align:center; margin-right:48px}
 .term{margin:0; padding:22px 22px 26px; font-family:var(--mono); font-size:14px; line-height:1.7; flex:1; overflow:hidden; white-space:normal}
-.term .ln{display:grid; grid-template-columns:minmax(0,max-content) minmax(0,1fr); column-gap:28px}
+.term .ln{display:grid; grid-template-columns:36ch minmax(0,1fr); column-gap:20px}
 .term .cmd{white-space:pre}
 .term .p{color:var(--term-blue)}
 .term .cm{color:var(--term-dim); white-space:pre-wrap}
@@ -382,7 +382,7 @@ a.fw:hover .fw__shot img{transform:scale(1.03); transition-duration:600ms}
       <div class="wrap">
         <div class="sec-head">
           <h2 class="h2" id="work-h">three 2026 builds, up close</h2>
-          <p class="lead">two CLIs and a countdown site. the commands come from each project's own docs, and the clock is counting for real.</p>
+          <p class="lead">two CLIs and a countdown site. the commands come from each project’s own docs, and the clock is counting for real.</p>
         </div>
         <div class="chapters">
           {%- assign n = 0 -%}
@@ -432,14 +432,14 @@ a.fw:hover .fw__shot img{transform:scale(1.03); transition-duration:600ms}
               <figure class="window browser" style="margin:0" aria-label="A clockdown-style countdown to New Year's, counting live">
                 <div class="window__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url" translate="no">clockdown.us</span></div>
                 <div class="cd" data-countdown>
-                  <p class="cd__event"><span data-cd-label>New Year's</span></p>
+                  <p class="cd__event"><span data-cd-label>New Year’s</span></p>
                   <div class="cd__grid" role="timer" aria-live="off">
                     <div class="cd__cell"><span class="cd__n" data-cd="d">00</span><span class="cd__u">days</span></div>
                     <div class="cd__cell"><span class="cd__n" data-cd="h">00</span><span class="cd__u">hours</span></div>
                     <div class="cd__cell"><span class="cd__n" data-cd="m">00</span><span class="cd__u">minutes</span></div>
                     <div class="cd__cell"><span class="cd__n" data-cd="s">00</span><span class="cd__u">seconds</span></div>
                   </div>
-                  <p class="cd__done">It's time!</p>
+                  <p class="cd__done">It’s time!</p>
                   <div class="cd__row" aria-hidden="true"><span class="cd__fake">Copy link</span><span class="cd__fake cd__fake--ghost">Make your own countdown</span></div>
                 </div>
               </figure>
@@ -509,7 +509,7 @@ a.fw:hover .fw__shot img{transform:scale(1.03); transition-duration:600ms}
     <div class="wrap">
       <div class="sec-head">
         <h2 class="h2" id="otc-h">off the clock</h2>
-        <p class="lead">five jobs that don't pay, sorted by how far along they are. the sixth, builder, is everything above.</p>
+        <p class="lead">five jobs that don’t pay, sorted by how far along they are. the sixth, builder, is everything above.</p>
       </div>
       <ul class="roles">
         <li class="role" id="role-husband" data-role="husband">
@@ -526,7 +526,7 @@ a.fw:hover .fw__shot img{transform:scale(1.03); transition-duration:600ms}
             <h3 class="h3">sommelier</h3>
           </div>
           <div class="role__status"><span class="pill">certified, Dec 2019</span></div>
-          <div class="role__text"><p>terroir, old school farming, and centuries of tradition and craftsmanship. the final product's enjoyment doesn't hurt either. Court of Master Sommeliers certified in December 2019; wacky hobby numero uno.</p></div>
+          <div class="role__text"><p>terroir, old school farming, and centuries of tradition and craftsmanship. the final product’s enjoyment doesn’t hurt either. Court of Master Sommeliers certified in December 2019; wacky hobby numero uno.</p></div>
         </li>
         <li class="role" id="role-marathoner" data-role="marathoner">
           <div class="role__name">
@@ -534,7 +534,7 @@ a.fw:hover .fw__shot img{transform:scale(1.03); transition-duration:600ms}
             <h3 class="h3">marathoner</h3>
           </div>
           <div class="role__status"><span class="pill">finished, Nov 2025</span></div>
-          <div class="role__text"><p>from couch to 5k to … 26.2 awful miles. wacky hobby #2 started with <q>i'm going to run the NYC marathon</q> and ended with unfortunately actually doing it. marathoner, but still not a runner.</p></div>
+          <div class="role__text"><p>from couch to 5k to … 26.2 awful miles. wacky hobby #2 started with <q>i’m going to run the NYC marathon</q> and ended with unfortunately actually doing it. marathoner, but still not a runner.</p></div>
         </li>
         <li class="role" id="role-blimp-pilot" data-role="blimp-pilot">
           <div class="role__name">
