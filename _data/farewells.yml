@@ -1,0 +1,72 @@
+# Retired projects shown in the "fond farewells" part of the builder role,
+# each with its own page at /farewell/<slug>/.
+# Order top-to-bottom = order shown.
+#
+# Fields:
+#   slug        (required) matches the page at farewell/<slug>.html and the image folder
+#                static/img/farewell/<slug>/
+#   name        (required) project title
+#   years       (required) shown top-right of the card and under the page title
+#   tagline     (required) one line under the page title
+#   description (required) card blurb (inline HTML allowed)
+#   tags        (optional) list of tech / keywords -> pills
+#   cover       (required) screenshot file used as the card thumbnail
+#   story       (required) list of paragraphs for the page (inline HTML allowed)
+#   screenshots (required) list of { file, alt, caption }
+
+- slug: rekall
+  name: ReKall
+  years: 2016
+  tagline: "ReKall your life."
+  description: "An iOS app and web portal for leaving your loved ones answers: the alarm code, the vet, the bills, handed to the people you pick only if you stop answering."
+  tags: [golang, gin, iOS, swift, stripe, aws]
+  cover: landing.webp
+  story:
+    - "ReKall was a vault for the things the people closest to you would need if something happened to you. You stored your <strong>Life Information</strong> (alarm codes, pets, bills, insurance, a safety deposit box) and assigned each piece to the <strong>Life Managers</strong> you hand-picked."
+    - "Nothing was released on a whim. A manager could request access, and you had a time window you chose (anywhere from 1 to 48 hours) to tap <em>I&rsquo;m Alive!</em> before your information was released to them."
+    - "The idea came from a teammate&rsquo;s sudden medical emergency in 2014, when friends and family were left scrambling for the most basic answers: how to reach his work, get into his apartment, or pay his bills. Its About page was titled <em>&ldquo;The K is for Kevin.&rdquo;</em> Kevin made a full recovery."
+    - "Shipped: native iOS app, golang (previously hacklang) webapp and api."
+  screenshots:
+    - file: landing.webp
+      alt: "ReKall landing page with an iPhone mockup of the iOS app beside the web login form and an App Store badge."
+      caption: "The front door: log in on the web, or grab the iOS app."
+    - file: info.webp
+      alt: "ReKall My Information page listing cards such as Alarm Code, Pet Veterinarian, Auto-draft Bills, Safety Deposit Box, and Lawyer Contact, each assigned to managers."
+      caption: "My Information: each piece assigned to specific managers. Red titles are critical items."
+    - file: managers.webp
+      alt: "ReKall My Managers page with three manager cards showing Active, Accepted, and Pending heart statuses."
+      caption: "My Managers: the people you trust, and where each invitation stands."
+    - file: respond.webp
+      alt: "ReKall Respond to Requests page showing a manager has requested a response, with an I'm Alive button."
+      caption: "The heart of it: a manager checks in, and you have until your window closes to say you&rsquo;re alive."
+    - file: overview.webp
+      alt: "ReKall Account Overview with settings, premium subscription, notification preferences, and a Time Frame Release selector set to 24 hours."
+      caption: "Account Overview, including the Time Frame Release that controlled how long you had to respond."
+
+- slug: teacher-drawer
+  name: Teacher Drawer
+  years: 2017
+  tagline: "Request everyday school supplies."
+  description: "Classroom wish lists for teachers. Parents subscribe to a teacher&rsquo;s drawer, buy what&rsquo;s needed on Amazon or Walmart, and ship it to school or send it in with their kid."
+  tags: [golang, gin, react, redux, typescript]
+  cover: landing.webp
+  story:
+    - "Teachers spend their own paychecks on tissues, pencils, and glue sticks. Teacher Drawer gave every teacher a <strong>drawer</strong>: a short code they could hand to parents, listing exactly what the classroom needed and how much of it."
+    - "Parents (or anyone, as a guest) opened the drawer, picked an item, bought it through an Amazon or Walmart link, and chose to ship it straight to the school or send it in with their child. Progress bars filled as donations came in, urgent items floated to the top, and email and SMS notifications kept teachers and subscribers in the loop."
+    - "It shipped <code>1.0.1</code> in January 2017 and kept getting care for years after."
+  screenshots:
+    - file: landing.webp
+      alt: "Teacher Drawer landing page with Teachers and Donors columns, a drawer code box, and a three-step explanation."
+      caption: "The landing page: teachers create a drawer, donors enter a drawer code."
+    - file: teacher-drawer.webp
+      alt: "A teacher's view of a drawer with items, progress bars of received versus requested, and edit, refill, view, and delete controls."
+      caption: "A teacher&rsquo;s drawer: what&rsquo;s needed, what&rsquo;s arrived, and what&rsquo;s urgent."
+    - file: parent-home.webp
+      alt: "A parent's My Subscriptions page showing two subscribed drawers and a button to add another."
+      caption: "A parent&rsquo;s subscriptions: one tap into each classroom&rsquo;s drawer."
+    - file: parent-donate.webp
+      alt: "The donation page for an item showing received and still-needed counts, delivery options, the school address, and a Buy Online button."
+      caption: "Donating: choose delivery, buy online, then come back and log it."
+    - file: parent-donations.webp
+      alt: "A parent's My Donations table listing drawer, teacher, item, quantity, cost, and date, with a total."
+      caption: "My Donations: a running tally of everything given."
