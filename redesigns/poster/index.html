@@ -29,7 +29,7 @@ permalink: /redesigns/poster/
     --text: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
     --gutter: clamp(16px, 2.8vw, 40px);
     --gap: clamp(16px, 1.7vw, 24px);
-    --lh-stack: .82;
+    --lh-stack: .9;
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
@@ -47,7 +47,7 @@ permalink: /redesigns/poster/
   .role[data-role="sommelier"]   { --t: #57217F; }
   .role[data-role="marathoner"]  { --t: #B04400; }
   .role[data-role="blimp-pilot"] { --t: #0F68A6; }
-  .role[data-role="chef"]        { --t: #7A5A00; }
+  .role[data-role="chef"]        { --t: #000000; }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { background: var(--ground); scrollbar-color: var(--ink) var(--ground); }
@@ -100,17 +100,6 @@ permalink: /redesigns/poster/
     text-decoration: none;
     font-weight: 700;
     position: relative;
-  }
-  ins::before { /* proofreader's caret */
-    content: "";
-    position: absolute;
-    left: -.32em; bottom: -.08em;
-    width: .34em; height: .34em;
-    border-left: max(2px, .09em) solid var(--mark);
-    border-top: max(2px, .09em) solid var(--mark);
-    transform: rotate(45deg);
-    transform-origin: center;
-    opacity: .95;
   }
 
   /* ---------- page grid ---------- */
@@ -211,7 +200,6 @@ permalink: /redesigns/poster/
     padding-bottom: .5em;
     min-width: 0;
   }
-  .role__note del::after, .role__note ins::before { opacity: 1; }
 
   /* lit: a hat is on. everything takes its ink; the others go to outline */
   :root[data-theme] .role__btn {
@@ -358,6 +346,7 @@ permalink: /redesigns/poster/
   }
 
   /* ---------- the ink pull (view transition) ---------- */
+  ::view-transition { pointer-events: none; }
   ::view-transition-group(root) { animation: none; }
   ::view-transition-old(root) { animation: none; }
   ::view-transition-new(root) {
@@ -423,7 +412,7 @@ permalink: /redesigns/poster/
         <img src="{{ site.baseurl }}/static/img/photo.jpg" width="3456" height="3456" fetchpriority="high"
              alt="Steven Rogers in a maroon sweater, smiling off to one side, a stone tower behind him.">
       </figure>
-      <p class="caption" id="caption">husband + dad, <del>software engineering</del> <ins>builder</ins>, unrelated wacky hobbies, and working on the intersection of code &amp; craft.</p>
+      <p class="caption" id="caption">husband + dad, <del>software engineering</del> <ins>builder</ins>, unrelated wacky hobbies, and working on the intersection of code&nbsp;&amp;&nbsp;craft.</p>
       <p class="hint hint--mouse">six hats, one head. point at one to try it on; click to wear it.</p>
       <p class="hint hint--touch">six hats, one head. tap one to wear it.</p>
       <div class="contact">
@@ -564,6 +553,8 @@ permalink: /redesigns/poster/
   var captionDefault = caption.innerHTML;
   var meta = document.querySelector('meta[name="theme-color"]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // the caption only swaps when the rail sits beside the stack; stacked, a swap would shift the lines under a finger
+  var sideBySide = window.matchMedia('(min-width: 861px)');
   var selected = null;   // role whose panel is open
   var theme = null;      // role whose colors are on the page
 
@@ -584,8 +575,11 @@ permalink: /redesigns/poster/
     var texts = words.map(function (w) { return w.textContent; });
     var narrowest = Math.max.apply(null, texts.map(function (t) { return em(t, 50); }));
     var size = (W * 0.995) / narrowest;
-    var twoCol = window.matchMedia('(min-width: 861px)').matches;
-    if (twoCol) size = Math.min(size, (window.innerHeight * 0.96) / (6 * 0.82));
+    var lh = parseFloat(getComputedStyle(root).getPropertyValue('--lh-stack')) || 0.9;
+    if (sideBySide.matches) {
+      var pad = parseFloat(getComputedStyle(stack.parentNode).paddingTop) || 0;
+      size = Math.min(size, (window.innerHeight - pad * 2) / (6 * lh));
+    }
     size = Math.min(size, 280);
     var target = (W * 0.995) / size;
     var stretches = texts.map(function (t) {
@@ -626,7 +620,7 @@ permalink: /redesigns/poster/
   function apply(role) {
     theme = role;
     if (role) root.setAttribute('data-theme', role); else root.removeAttribute('data-theme');
-    caption.innerHTML = role ? lineFor(role) : captionDefault;
+    caption.innerHTML = role && sideBySide.matches ? lineFor(role) : captionDefault;
     if (meta) meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--ground').trim() || '#E4E7EB');
   }
   var want = null, busy = false;
@@ -672,6 +666,8 @@ permalink: /redesigns/poster/
   stack.addEventListener('focusin', function (e) {
     var role = roleAt(e.target);
     if (!role) return;
+    // pointer focus is handled by hover and click; only keyboard focus previews
+    try { if (!e.target.matches(':focus-visible')) return; } catch (err) {}
     clearTimeout(leaveTimer);
     request(role);
   });
