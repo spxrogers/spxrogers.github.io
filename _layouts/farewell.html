@@ -1,0 +1,43 @@
+---
+layout: landing
+---
+{% assign project = site.data.farewells | where: "slug", page.farewell | first %}
+{% assign img_dir = site.baseurl | append: '/static/img/farewell/' | append: project.slug | append: '/' %}
+<main class="site farewell">
+  <a class="farewell__back" href="{{ site.baseurl }}/?t=builder">
+    <span class="farewell__back-arrow" aria-hidden="true">&larr;</span> builder
+  </a>
+
+  <header class="farewell__header">
+    <p class="farewell__eyebrow">a fond farewell &middot; {{ project.years }}</p>
+    <h1 class="farewell__title">{{ project.name }}</h1>
+    <p class="farewell__tagline">&ldquo;{{ project.tagline }}&rdquo;</p>
+    {% if project.tags %}
+    <div class="project-card__tags farewell__tags">
+      {% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  <section class="farewell__story">
+    {% for paragraph in project.story %}<p>{{ paragraph }}</p>
+    {% endfor %}
+  </section>
+
+  <p class="showcase-label">how it looked</p>
+
+  <div class="farewell__gallery">
+    {% for shot in project.screenshots %}
+    <figure class="farewell__shot">
+      <a href="{{ img_dir }}{{ shot.file }}" class="farewell__shot-link">
+        <img src="{{ img_dir }}{{ shot.file }}" alt="{{ shot.alt | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+      </a>
+      <figcaption>{{ shot.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+
+  <p class="farewell__note">
+    Screenshots taken with made-up sample people and data.
+  </p>
+</main>

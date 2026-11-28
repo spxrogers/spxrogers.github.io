@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ site.harmony.name }}</title>
+    <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.harmony.name }}</title>
     <meta name="description" content="{{ site.harmony.meta_description | strip_newlines }}">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/landing.css">
