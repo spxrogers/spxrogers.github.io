@@ -346,7 +346,7 @@ permalink: /redesigns/airship/
     .toast {
       position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60;
       transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
-      background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 999px;
+      background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 14px;
       padding: 12px 20px; font-weight: 700; box-shadow: 0 16px 32px -16px rgba(10, 19, 48, 0.7);
       transition: opacity 200ms var(--ease-out), transform 300ms var(--ease-out);
       max-width: calc(100vw - 32px); text-align: center;
@@ -979,7 +979,7 @@ permalink: /redesigns/airship/
         copyText(email).then(function () {
           btn.classList.add('is-copied');
           label.textContent = 'Copied';
-          showToast('Copied ' + email + '. Standing by on this frequency.');
+          showToast('Copied ' + email + '. Standing by.');
           clearTimeout(resetTimer);
           resetTimer = setTimeout(function () { btn.classList.remove('is-copied'); label.textContent = 'Copy email'; }, 6000);
         }, function () {
