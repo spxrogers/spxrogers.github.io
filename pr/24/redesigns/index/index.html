@@ -221,7 +221,6 @@ a:hover .ext { opacity: 1; }
     grid-template-columns: minmax(0, 1fr) var(--c-tags);
     column-gap: var(--gap);
     border-radius: 8px;
-    transition: background-color .18s ease, box-shadow .18s ease;
   }
   .more__layer .row__text,
   .more__layer .row__tags { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -265,10 +264,13 @@ a:hover .ext { opacity: 1; }
 .row--f:hover .row__text { color: var(--ink); }
 .row--f:hover .thumb { box-shadow: var(--shadow), 0 0 0 1px var(--line-strong); }
 .row--f:focus-visible { outline-offset: 2px; border-radius: 4px; }
+@media (prefers-color-scheme: dark) {
+  .thumb { filter: brightness(.86); transition: filter .25s ease, box-shadow .25s ease; }
+  .row--f:hover .thumb { filter: none; }
+}
 
 /* hobbies */
 .row--h .row__text { max-width: 44em; }
-.row--h .row__year:empty::before { content: ""; }
 .q { font-style: italic; font-family: var(--serif); font-size: 1.04em; color: var(--ink); }
 
 /* contact */
@@ -306,6 +308,12 @@ a:hover .ext { opacity: 1; }
 /* ---------- narrow ---------- */
 @media (max-width: 60rem) {
   :root { --gutter: 7rem; --col-gap: 1.75rem; --c-name: 9rem; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 48.0625rem) and (max-width: 60rem) {
+  .more__layer { grid-template-columns: minmax(0, 1fr); }
+  .more__layer .row__tags { display: none; }
+  .row--p:hover .more__layer .row__tags,
+  .row--p:focus-within .more__layer .row__tags { display: block; }
 }
 @media (max-width: 48rem) {
   .page { padding: 2rem 1.25rem 2rem; }

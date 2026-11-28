@@ -26,9 +26,9 @@
 
       --text: 1.1875rem;
       --small: .9375rem;
-      --lede: 1.375rem;
-      --h1: 2.5rem;
-      --h2: 1.5rem;
+      --lede: 1.5rem;
+      --h1: 2.875rem;
+      --h2: 2rem;
       --h3: 1.1875rem;
       --measure: 38rem;
       --gutter: 1.25rem;
@@ -117,13 +117,13 @@
     .intro {
       display: flex;
       align-items: center;
-      gap: 1.125rem;
-      margin-bottom: 2.25rem;
+      gap: 1.375rem;
+      margin-bottom: 2.5rem;
     }
     .intro__photo {
       flex: none;
-      width: 5rem;
-      height: 5rem;
+      width: 6rem;
+      height: 6rem;
       border-radius: 50%;
       object-fit: cover;
       background: var(--rule);
@@ -137,9 +137,9 @@
       letter-spacing: -.015em;
     }
     .intro__place {
-      margin: .3rem 0 0;
+      margin: .4rem 0 0;
       color: var(--muted);
-      font-size: var(--small);
+      font-size: 1.0625rem;
       font-style: italic;
     }
 
@@ -147,9 +147,15 @@
       font-size: var(--lede);
       line-height: 1.5;
       margin-bottom: 0;
+      text-wrap: balance;
     }
-    .lede a { color: inherit; text-decoration-color: var(--link-line); }
-    .lede a:hover { color: var(--link); text-decoration-color: currentColor; }
+    .lede a { color: inherit; text-decoration: none; transition: color .15s ease; }
+    .lede a:hover, .lede a:focus-visible {
+      color: var(--link);
+      text-decoration: underline dotted;
+      text-decoration-thickness: .08em;
+      text-underline-offset: .22em;
+    }
     .lede s {
       text-decoration: none;
       color: var(--muted);
@@ -159,13 +165,13 @@
     @keyframes strike { from { background-size: 0 .07em; } to { background-size: 100% .07em; } }
 
     /* Sections */
-    section { margin-top: 4.25rem; }
+    section { margin-top: 5.5rem; }
     h2 {
-      margin: 0 0 .9rem;
+      margin: 0 0 1rem;
       font-size: var(--h2);
-      line-height: 1.2;
+      line-height: 1.15;
       font-weight: 600;
-      letter-spacing: -.008em;
+      letter-spacing: -.016em;
     }
     h3 {
       margin: 2.75rem 0 .5rem;
@@ -177,6 +183,7 @@
     [tabindex="-1"]:focus { outline: none; }
 
     .nowrap { white-space: nowrap; }
+    @media (min-width: 40rem) { .pair { white-space: nowrap; } }
     .note {
       color: var(--muted);
       font-style: italic;
@@ -200,8 +207,8 @@
       margin: 0;
       padding: 0;
     }
-    .work { padding: .9rem 0 1rem; border-top: 1px solid var(--rule); }
-    .work:first-child { border-top: 0; padding-top: .35rem; }
+    .work + .work { margin-top: 1.25rem; }
+    .group + .group { margin-top: 2.25rem; }
     .work__name {
       margin: 0 0 .2rem;
       font-size: var(--text);
@@ -220,7 +227,6 @@
       font-size: .86em;
     }
     .work__tags {
-      margin: .35rem 0 0;
       font-size: var(--small);
       color: var(--muted);
       font-style: italic;
@@ -327,7 +333,7 @@
       }
       .hobby .group__label { top: .15rem; }
       .group { margin-top: 1.5rem; }
-      .group + .group { margin-top: 2rem; }
+      .group + .group { margin-top: 2.5rem; }
       .hobby .group + .group { margin-top: 2.75rem; }
       .hobby h3:first-of-type, .hobby .group__label + h3 { margin-top: 0; }
     }
@@ -335,13 +341,13 @@
     @media (max-width: 30rem) {
       :root {
         --text: 1.125rem;
-        --lede: 1.25rem;
-        --h1: 2.125rem;
-        --h2: 1.375rem;
+        --lede: 1.3125rem;
+        --h1: 2.25rem;
+        --h2: 1.625rem;
       }
       .intro { gap: .9rem; }
-      .intro__photo { width: 3.75rem; height: 3.75rem; }
-      section { margin-top: 3.5rem; }
+      .intro__photo { width: 4.5rem; height: 4.5rem; }
+      section { margin-top: 4.25rem; }
       .farewell a { grid-template-columns: 5.5rem 1fr; gap: .9rem; }
       .work__desc, .farewell__desc { font-size: 1rem; }
     }
@@ -349,6 +355,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .lede s { animation: none; }
+      .lede a { transition: none; }
       a, .copy { transition: none; }
     }
   </style>
@@ -357,7 +364,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <header class="intro">
-      <img class="intro__photo" src="/pr/24/static/img/photo.jpg" width="80" height="80" alt="Steven Rogers, smiling" decoding="async" fetchpriority="high">
+      <img class="intro__photo" src="/pr/24/static/img/photo.jpg" width="96" height="96" alt="Steven Rogers, smiling" decoding="async" fetchpriority="high">
       <div>
         <h1>Steven Rogers</h1>
         <p class="intro__place">New York City</p>
@@ -365,7 +372,7 @@
     </header>
 
     <main id="main">
-      <p class="lede"><a href="#husband">husband + dad</a>, <s>software engineering</s> <a href="#builder">builder</a>, <a href="#hobbies">unrelated wacky hobbies</a>, and working on the intersection of code&nbsp;&amp;&nbsp;craft.</p>
+      <p class="lede"><a href="#husband">husband + dad</a>, <span class="pair"><s>software engineering</s> <a href="#builder">builder</a>,</span> <a href="#hobbies">unrelated wacky hobbies</a>, and working on the intersection of code&nbsp;&amp;&nbsp;craft.</p>
 
       <section aria-labelledby="husband">
         <h2 id="husband" tabindex="-1">husband + dad</h2>
@@ -385,38 +392,32 @@
             
             <li class="work">
               <p class="work__name"><a translate="no" href="https://agentsync.cc?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">agentsync</a></p>
-              <p class="work__desc">CLI utility to define agentic harness (Claude Code, Codex, Cursor, and more!) skills, MCPs, memories, and configuration <strong>once</strong> and apply to all of your tools.</p>
-              <p class="work__tags">golang, cli, homebrew, ai</p>
+              <p class="work__desc">CLI utility to define agentic harness (Claude Code, Codex, Cursor, and more!) skills, MCPs, memories, and configuration <strong>once</strong> and apply to all of your tools.&ensp;<span class="work__tags">golang, cli, homebrew, ai</span></p>
             </li>
             
             <li class="work">
               <p class="work__name"><a translate="no" href="https://github.com/spxrogers/kitchen?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">kitchen</a></p>
-              <p class="work__desc">CLI interface to manage concurrent and background AI agent conversations at a conductor&lt;&gt;orchestra interaction. Specced and designed, but then <code>claude agents</code> released and the value proposition evaporated.</p>
-              <p class="work__tags">cli, ai</p>
+              <p class="work__desc">CLI interface to manage concurrent and background AI agent conversations at a conductor&lt;&gt;orchestra interaction. Specced and designed, but then <code>claude agents</code> released and the value proposition evaporated.&ensp;<span class="work__tags">cli, ai</span></p>
             </li>
             
             <li class="work">
               <p class="work__name"><a translate="no" href="https://clockdown.us?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">clockdown</a></p>
-              <p class="work__desc">SPA for clean, modern, and social-first countdown timers. inspired by googling and looking for one and they all were AWFUL. clockdown removes the bloat, brushes a party vibe, and gives a clean countdown for your friends, family, and guests.</p>
-              <p class="work__tags">HTML, JS, GH Pages</p>
+              <p class="work__desc">SPA for clean, modern, and social-first countdown timers. inspired by googling and looking for one and they all were AWFUL. clockdown removes the bloat, brushes a party vibe, and gives a clean countdown for your friends, family, and guests.&ensp;<span class="work__tags">HTML, JS, GH Pages</span></p>
             </li>
             
             <li class="work">
               <p class="work__name"><a translate="no" href="https://ouratoolkit.com?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">oura-toolkit</a></p>
-              <p class="work__desc">Your Oura Ring data, everywhere you work: a fast Rust CLI (<code>oura</code>), a local MCP server for AI assistants, a Claude plugin with wellness skills, and generated SDK clients. Data stays local, always privacy first.</p>
-              <p class="work__tags">oura, rust, cli, homebrew, ai, mcp, plugin, npm</p>
+              <p class="work__desc">Your Oura Ring data, everywhere you work: a fast Rust CLI (<code>oura</code>), a local MCP server for AI assistants, a Claude plugin with wellness skills, and generated SDK clients. Data stays local, always privacy first.&ensp;<span class="work__tags">oura, rust, cli, homebrew, ai, mcp, plugin, npm</span></p>
             </li>
             
             <li class="work">
               <p class="work__name"><a translate="no" href="https://tidytick.com?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">tidytick</a></p>
-              <p class="work__desc">Web application to redefine the TODO list anchored around keeping someone with many spinning plates on top of the ball and letting them know what is overdue, not the world of what could get done.</p>
-              <p class="work__tags">react, node, grpc, serverless, vercel, postgres</p>
+              <p class="work__desc">Web application to redefine the TODO list anchored around keeping someone with many spinning plates on top of the ball and letting them know what is overdue, not the world of what could get done.&ensp;<span class="work__tags">react, node, grpc, serverless, vercel, postgres</span></p>
             </li>
             
             <li class="work">
               <p class="work__name"><a translate="no" href="https://calmkidstv.com?utm_source=spxrogers.com&amp;utm_medium=referral&amp;utm_campaign=builder-projects" target="_blank" rel="noopener">calmkidstv</a></p>
-              <p class="work__desc">A rotten tomatoes adjacent web tool that focuses on age appropriate children programming. because who knew modern day television is often actively harmful for development? 🤡</p>
-              <p class="work__tags">react, node, grpc, serverless, vercel, postgres</p>
+              <p class="work__desc">A rotten tomatoes adjacent web tool that focuses on age appropriate children programming. because who knew modern day television is often actively harmful for development? 🤡&ensp;<span class="work__tags">react, node, grpc, serverless, vercel, postgres</span></p>
             </li>
             
           </ul>
@@ -428,14 +429,12 @@
             
             <li class="work">
               <p class="work__name">spxTA</p>
-              <p class="work__desc">A <a href='https://spxta.spxrogers.com/' target='_blank' rel='noopener'>REST API</a> wrapping the NYC MTA public gRPC API to create custom arrival profiles. This ultimately was consumed on an ESP32 microcontroller connected to a 1602 LCD display to create a personal MTA departure sign in my old UWS apartment so I could always leave for my commute at the most optimal time. My BC / 1 downtown train <a href='https://spxta.spxrogers.com/api/v1/clock/v1/spx01?pretty=1' target='_blank' rel='noopener'>profile JSON</a>.</p>
-              <p class="work__tags">react, nextjs, node, vercel, grpc</p>
+              <p class="work__desc">A <a href='https://spxta.spxrogers.com/' target='_blank' rel='noopener'>REST API</a> wrapping the NYC MTA public gRPC API to create custom arrival profiles. This ultimately was consumed on an ESP32 microcontroller connected to a 1602 LCD display to create a personal MTA departure sign in my old UWS apartment so I could always leave for my commute at the most optimal time. My BC / 1 downtown train <a href='https://spxta.spxrogers.com/api/v1/clock/v1/spx01?pretty=1' target='_blank' rel='noopener'>profile JSON</a>.&ensp;<span class="work__tags">react, nextjs, node, vercel, grpc</span></p>
             </li>
             
             <li class="work">
               <p class="work__name">ouracircle</p>
-              <p class="work__desc">An <a href='https://ouracircle.com' target='_blank' rel='noopener'>SMS-based social circle network</a> for <a href='https://ouraring.com' target='_blank' rel='noopener'>Oura Ring</a> users. Create circles, share your daily scores, and create friendly competition around biometric health data. Project was sunset after Oura launched a first-party <a href='https://ouraring.com/blog/introducing-oura-circles' target='_blank' rel='noopener'>Circles feature</a> ... called exactly the same thing 🤣 the following summer.</p>
-              <p class="work__tags">react, nextjs, serverless, prisma, vercel, planetscale</p>
+              <p class="work__desc">An <a href='https://ouracircle.com' target='_blank' rel='noopener'>SMS-based social circle network</a> for <a href='https://ouraring.com' target='_blank' rel='noopener'>Oura Ring</a> users. Create circles, share your daily scores, and create friendly competition around biometric health data. Project was sunset after Oura launched a first-party <a href='https://ouraring.com/blog/introducing-oura-circles' target='_blank' rel='noopener'>Circles feature</a> ... called exactly the same thing 🤣 the following summer.&ensp;<span class="work__tags">react, nextjs, serverless, prisma, vercel, planetscale</span></p>
             </li>
             
           </ul>
@@ -447,8 +446,7 @@
             
             <li class="work">
               <p class="work__name">Swift OSS iOS Libraries</p>
-              <p class="work__desc"><a href='https://github.com/spxrogers/Moya-Gloss' target='_blank' rel='noopener'>spxrogers/Moya-Gloss</a> and <a href='https://github.com/spxrogers/Alamofire-Gloss' target='_blank' rel='noopener'>spxrogers/Alamofire-Gloss</a> &mdash; two libraries adding serialization and deserialization bindings to strongly type your Swift async boundaries.</p>
-              <p class="work__tags">swift, iOS, reactive programming, alamofire</p>
+              <p class="work__desc"><a href='https://github.com/spxrogers/Moya-Gloss' target='_blank' rel='noopener'>spxrogers/Moya-Gloss</a> and <a href='https://github.com/spxrogers/Alamofire-Gloss' target='_blank' rel='noopener'>spxrogers/Alamofire-Gloss</a> &mdash; two libraries adding serialization and deserialization bindings to strongly type your Swift async boundaries.&ensp;<span class="work__tags">swift, iOS, reactive programming, alamofire</span></p>
             </li>
             
           </ul>
