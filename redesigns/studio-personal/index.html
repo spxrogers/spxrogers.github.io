@@ -99,7 +99,7 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
 .hero{padding:clamp(40px, 8vw, 112px) 0 clamp(48px, 6vw, 88px)}
 .hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) clamp(200px, 26vw, 340px); gap:clamp(28px, 5vw, 72px); align-items:end}
 .hero h1{font-size:clamp(44px, 5.6vw, 78px); line-height:1; font-weight:500; letter-spacing:-.022em; font-variation-settings:"opsz" 72}
-.lede{margin-top:clamp(18px, 2.2vw, 28px); font-size:clamp(23px, 2.35vw, 32px); line-height:1.3; letter-spacing:-.006em; max-width:31ch; text-wrap:pretty; font-variation-settings:"opsz" 36}
+.lede{margin-top:clamp(18px, 2.2vw, 28px); font-size:clamp(23px, 2.35vw, 32px); line-height:1.3; letter-spacing:-.006em; max-width:34ch; text-wrap:pretty; font-variation-settings:"opsz" 36}
 .lede a{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.16em; text-decoration-color:color-mix(in srgb, var(--accent) 40%, transparent); transition:text-decoration-color 150ms var(--ease), color 150ms var(--ease)}
 .lede a:hover{color:var(--accent); text-decoration-color:var(--accent)}
 .lede s{color:var(--muted)}
@@ -145,7 +145,7 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
 .feat__text p{font-size:16.5px; line-height:1.55; color:var(--muted); max-width:60ch}
 .feat__text p code{color:var(--ink)}
 .visit{font-size:16px; margin-top:4px; justify-self:start}
-@media (max-width:900px){
+@media (max-width:1080px){
   .featured{grid-template-columns:1fr; gap:44px}
   .feat,.feat--wide{grid-column:auto; grid-template-columns:1fr; grid-template-rows:none; gap:16px}
 }
@@ -155,7 +155,7 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
 @media (prefers-color-scheme: dark){ .win{box-shadow:0 0 0 1px var(--line), var(--shadow)} }
 .win__bar{padding:9px 14px; font-family:var(--mono); font-size:12px; color:var(--term-dim); border-bottom:1px solid rgba(255,255,255,.08)}
 .term{margin:0; padding:16px 18px 18px; font-family:var(--mono); font-size:13px; line-height:1.7; white-space:pre; overflow-x:auto; flex:1; scrollbar-width:thin; scrollbar-color:var(--term-dim) transparent}
-@media (max-width:640px){ .term{font-size:12px} }
+@media (max-width:640px){ .term{font-size:12px} .win{min-height:0} }
 .term .p{color:var(--term-p)}
 .term .c{color:var(--term-dim)}
 .term .ok{color:var(--term-ok)} .term .lo{color:var(--term-lo)} .term .no{color:var(--term-no)}
@@ -231,8 +231,6 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
 .elsewhere a{color:inherit}
 .elsewhere a:hover{color:var(--accent)}
 
-.toast{position:fixed; left:50%; bottom:24px; z-index:20; transform:translate(-50%, 10px); opacity:0; pointer-events:none; background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:8px; font-size:16px; transition:opacity 180ms var(--ease), transform 180ms var(--ease)}
-.toast.is-visible{opacity:1; transform:translate(-50%, 0)}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:0s!important; animation:none!important}
@@ -248,7 +246,7 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
     <div class="wrap">
       <div>
         <h1>Steven Rogers</h1>
-        <p class="lede"><a href="#husband" data-t="husband">husband + dad</a>, <s>software engineering</s> <a href="#builder" data-t="builder">builder</a>, <a href="#hobbies">unrelated wacky hobbies</a>, and working on the intersection of code &amp; craft.</p>
+        <p class="lede"><a href="#husband" data-t="husband">husband + dad</a>, <s>software engineering</s> <a href="#builder" data-t="builder">builder</a>, <a href="#hobbies">unrelated wacky hobbies</a>, and working on the intersection of code&nbsp;&amp;&nbsp;craft.</p>
         <p class="meta"><span>based in NYC</span><a class="ul" href="mailto:{{ email }}">{{ email }}</a><a class="ul" href="https://github.com/spxrogers" target="_blank" rel="noopener">github</a></p>
       </div>
       <div class="portrait">
@@ -287,7 +285,7 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
             {%- when "agentsync" -%}
             <figure class="win" aria-label="Terminal: setting up agentsync with commands from its docs">
               <div class="win__bar" aria-hidden="true">~/.agentsync</div>
-<pre class="term" translate="no"><span class="p">$</span> agentsync init
+<pre class="term" translate="no" tabindex="0" aria-label="agentsync commands"><span class="p">$</span> agentsync init
 <span class="p">$</span> agentsync agent add claude
 <span class="p">$</span> agentsync agent add opencode
 <span class="p">$</span> agentsync mcp add github \
@@ -300,7 +298,7 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
             {%- when "oura-toolkit" -%}
             <figure class="win" aria-label="Terminal: oura-toolkit commands from its docs">
               <div class="win__bar" aria-hidden="true">oura</div>
-<pre class="term" translate="no"><span class="p">$</span> oura sleep --date yesterday
+<pre class="term" translate="no" tabindex="0" aria-label="oura-toolkit commands"><span class="p">$</span> oura sleep --date yesterday
 <span class="p">$</span> oura sleep --date yesterday --json
 <span class="p">$</span> oura mcp
 <span class="c">  local MCP server for AI assistants</span>
@@ -439,7 +437,7 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
   </div>
 </footer>
 
-<div class="toast" role="status" aria-live="polite"></div>
+<div class="vh" role="status" aria-live="polite" data-status></div>
 
 <script>
 (function () {
@@ -505,7 +503,7 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
 
   /* copy email, with visible confirmation */
   (function () {
-    var btn = document.querySelector('.copy'), toast = document.querySelector('.toast');
+    var btn = document.querySelector('.copy'), status = document.querySelector('[data-status]');
     if (!btn) return;
     var label = btn.querySelector('.copy__label'), t1, t2;
     function copyText(text) {
@@ -518,18 +516,17 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
         document.body.removeChild(ta);
       });
     }
-    function say(msg, ms) {
-      toast.textContent = msg;
-      toast.classList.add('is-visible');
+    function say(msg) {
+      status.textContent = msg;
       clearTimeout(t1);
-      t1 = setTimeout(function () { toast.classList.remove('is-visible'); }, ms);
+      t1 = setTimeout(function () { status.textContent = ''; }, 4000);
     }
     btn.addEventListener('click', function () {
       copyText(btn.getAttribute('data-email')).then(function () {
         btn.classList.add('is-copied');
         label.textContent = 'copied';
         btn.setAttribute('aria-label', 'Email address copied');
-        say('copied ' + btn.getAttribute('data-email') + ' to your clipboard', 2400);
+        say('copied ' + btn.getAttribute('data-email') + ' to your clipboard');
         clearTimeout(t2);
         t2 = setTimeout(function () {
           btn.classList.remove('is-copied');
@@ -537,7 +534,8 @@ s{text-decoration-color:var(--accent); text-decoration-thickness:2px}
           btn.setAttribute('aria-label', 'Copy email address');
         }, 2400);
       }, function () {
-        say('couldn’t copy. select the address and copy it by hand.', 3200);
+        label.textContent = 'select the address to copy';
+        say('couldn’t copy. select the address and copy it by hand.');
       });
     });
   })();

@@ -31,9 +31,9 @@ permalink: /redesigns/column/
 
       --text: 1.1875rem;
       --small: .9375rem;
-      --lede: 1.375rem;
-      --h1: 2.5rem;
-      --h2: 1.5rem;
+      --lede: 1.5rem;
+      --h1: 2.875rem;
+      --h2: 2rem;
       --h3: 1.1875rem;
       --measure: 38rem;
       --gutter: 1.25rem;
@@ -122,13 +122,13 @@ permalink: /redesigns/column/
     .intro {
       display: flex;
       align-items: center;
-      gap: 1.125rem;
-      margin-bottom: 2.25rem;
+      gap: 1.375rem;
+      margin-bottom: 2.5rem;
     }
     .intro__photo {
       flex: none;
-      width: 5rem;
-      height: 5rem;
+      width: 6rem;
+      height: 6rem;
       border-radius: 50%;
       object-fit: cover;
       background: var(--rule);
@@ -142,9 +142,9 @@ permalink: /redesigns/column/
       letter-spacing: -.015em;
     }
     .intro__place {
-      margin: .3rem 0 0;
+      margin: .4rem 0 0;
       color: var(--muted);
-      font-size: var(--small);
+      font-size: 1.0625rem;
       font-style: italic;
     }
 
@@ -152,9 +152,15 @@ permalink: /redesigns/column/
       font-size: var(--lede);
       line-height: 1.5;
       margin-bottom: 0;
+      text-wrap: balance;
     }
-    .lede a { color: inherit; text-decoration-color: var(--link-line); }
-    .lede a:hover { color: var(--link); text-decoration-color: currentColor; }
+    .lede a { color: inherit; text-decoration: none; transition: color .15s ease; }
+    .lede a:hover, .lede a:focus-visible {
+      color: var(--link);
+      text-decoration: underline dotted;
+      text-decoration-thickness: .08em;
+      text-underline-offset: .22em;
+    }
     .lede s {
       text-decoration: none;
       color: var(--muted);
@@ -164,13 +170,13 @@ permalink: /redesigns/column/
     @keyframes strike { from { background-size: 0 .07em; } to { background-size: 100% .07em; } }
 
     /* Sections */
-    section { margin-top: 4.25rem; }
+    section { margin-top: 5.5rem; }
     h2 {
-      margin: 0 0 .9rem;
+      margin: 0 0 1rem;
       font-size: var(--h2);
-      line-height: 1.2;
+      line-height: 1.15;
       font-weight: 600;
-      letter-spacing: -.008em;
+      letter-spacing: -.016em;
     }
     h3 {
       margin: 2.75rem 0 .5rem;
@@ -182,6 +188,7 @@ permalink: /redesigns/column/
     [tabindex="-1"]:focus { outline: none; }
 
     .nowrap { white-space: nowrap; }
+    @media (min-width: 40rem) { .pair { white-space: nowrap; } }
     .note {
       color: var(--muted);
       font-style: italic;
@@ -205,8 +212,8 @@ permalink: /redesigns/column/
       margin: 0;
       padding: 0;
     }
-    .work { padding: .9rem 0 1rem; border-top: 1px solid var(--rule); }
-    .work:first-child { border-top: 0; padding-top: .35rem; }
+    .work + .work { margin-top: 1.25rem; }
+    .group + .group { margin-top: 2.25rem; }
     .work__name {
       margin: 0 0 .2rem;
       font-size: var(--text);
@@ -225,7 +232,6 @@ permalink: /redesigns/column/
       font-size: .86em;
     }
     .work__tags {
-      margin: .35rem 0 0;
       font-size: var(--small);
       color: var(--muted);
       font-style: italic;
@@ -332,7 +338,7 @@ permalink: /redesigns/column/
       }
       .hobby .group__label { top: .15rem; }
       .group { margin-top: 1.5rem; }
-      .group + .group { margin-top: 2rem; }
+      .group + .group { margin-top: 2.5rem; }
       .hobby .group + .group { margin-top: 2.75rem; }
       .hobby h3:first-of-type, .hobby .group__label + h3 { margin-top: 0; }
     }
@@ -340,13 +346,13 @@ permalink: /redesigns/column/
     @media (max-width: 30rem) {
       :root {
         --text: 1.125rem;
-        --lede: 1.25rem;
-        --h1: 2.125rem;
-        --h2: 1.375rem;
+        --lede: 1.3125rem;
+        --h1: 2.25rem;
+        --h2: 1.625rem;
       }
       .intro { gap: .9rem; }
-      .intro__photo { width: 3.75rem; height: 3.75rem; }
-      section { margin-top: 3.5rem; }
+      .intro__photo { width: 4.5rem; height: 4.5rem; }
+      section { margin-top: 4.25rem; }
       .farewell a { grid-template-columns: 5.5rem 1fr; gap: .9rem; }
       .work__desc, .farewell__desc { font-size: 1rem; }
     }
@@ -354,6 +360,7 @@ permalink: /redesigns/column/
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .lede s { animation: none; }
+      .lede a { transition: none; }
       a, .copy { transition: none; }
     }
   </style>
@@ -362,7 +369,7 @@ permalink: /redesigns/column/
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <header class="intro">
-      <img class="intro__photo" src="{{ site.baseurl }}/static/img/photo.jpg" width="80" height="80" alt="Steven Rogers, smiling" decoding="async" fetchpriority="high">
+      <img class="intro__photo" src="{{ site.baseurl }}/static/img/photo.jpg" width="96" height="96" alt="Steven Rogers, smiling" decoding="async" fetchpriority="high">
       <div>
         <h1>{{ site.harmony.name }}</h1>
         <p class="intro__place">New York City</p>
@@ -370,7 +377,7 @@ permalink: /redesigns/column/
     </header>
 
     <main id="main">
-      <p class="lede"><a href="#husband">husband + dad</a>, <s>software engineering</s> <a href="#builder">builder</a>, <a href="#hobbies">unrelated wacky hobbies</a>, and working on the intersection of code&nbsp;&amp;&nbsp;craft.</p>
+      <p class="lede"><a href="#husband">husband + dad</a>, <span class="pair"><s>software engineering</s> <a href="#builder">builder</a>,</span> <a href="#hobbies">unrelated wacky hobbies</a>, and working on the intersection of code&nbsp;&amp;&nbsp;craft.</p>
 
       <section aria-labelledby="husband">
         <h2 id="husband" tabindex="-1">husband + dad</h2>
@@ -397,8 +404,7 @@ permalink: /redesigns/column/
                 {{ project.name }}
                 {%- endif -%}
               </p>
-              <p class="work__desc">{{ project.description }}</p>
-              {% if project.tags %}<p class="work__tags">{{ project.tags | join: ", " }}</p>{% endif %}
+              <p class="work__desc">{{ project.description }}{% if project.tags %}&ensp;<span class="work__tags">{{ project.tags | join: ", " }}</span>{% endif %}</p>
             </li>
             {% endfor %}
           </ul>

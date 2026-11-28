@@ -113,8 +113,8 @@ permalink: /redesigns/evolved/
       margin: 0 auto;
     }
     .hero__photo {
-      width: 7.5rem;
-      height: 7.5rem;
+      width: clamp(7rem, 5.5rem + 3vw, 8.5rem);
+      height: clamp(7rem, 5.5rem + 3vw, 8.5rem);
       margin: 0 auto 1.75rem;
       border-radius: 50%;
       object-fit: cover;
@@ -243,6 +243,10 @@ permalink: /redesigns/evolved/
     }
     .js .panel:not(.is-open) { display: none; }
     .panel { outline: none; }
+    html:not(.js) .panel__title {
+      position: static; width: auto; height: auto; margin: 3rem 0 1rem; clip: auto; overflow: visible;
+      text-align: center; font-family: var(--serif); font-weight: 450; font-size: 1.5rem;
+    }
 
     /* Personal notes (family + hobbies) */
     .note {
@@ -257,7 +261,7 @@ permalink: /redesigns/evolved/
       color: var(--ink);
       padding: 0.5rem 0 1rem;
     }
-    .note p { margin: 0 0 0.85em; text-wrap: pretty; }
+    .note p { margin: 0 0 0.85em; text-wrap: balance; }
     .note p:last-child { margin-bottom: 0; }
     .note .aside { color: var(--muted); font-size: 0.85em; }
     .note blockquote {
@@ -303,7 +307,7 @@ permalink: /redesigns/evolved/
     .shelf__intro {
       margin: 0 0 1.75rem;
       color: var(--muted);
-      max-width: 40rem;
+      max-width: 48rem;
       text-wrap: pretty;
     }
     .shelf + .shelf { margin-top: 5rem; }
@@ -476,6 +480,7 @@ permalink: /redesigns/evolved/
     }
     .farewell__name a::after { content: ""; position: absolute; inset: 0; }
     .farewell:hover .farewell__name a { color: var(--accent); }
+    .farewell__name a { text-decoration-color: transparent; }
     .farewell__years {
       font-family: var(--serif);
       font-size: 1.0625rem;
@@ -597,14 +602,14 @@ permalink: /redesigns/evolved/
 
     <main class="stage" id="sections" tabindex="-1">
       <section class="panel" id="s-husband" data-section="husband" aria-labelledby="h-husband">
-        <h2 class="sr-only" id="h-husband">husband + dad</h2>
+        <h2 class="panel__title sr-only" id="h-husband">husband + dad</h2>
         <div class="note">
           <p>high school sweethearts with an added mix of two lovable tornadoes. two lessons: 1)&nbsp;patience, 2)&nbsp;black coffee, and 3)&nbsp;off-by-one errors.</p>
         </div>
       </section>
 
       <section class="panel is-open" id="s-builder" data-section="builder" aria-labelledby="h-builder">
-        <h2 class="sr-only" id="h-builder">builder</h2>
+        <h2 class="panel__title sr-only" id="h-builder">builder</h2>
         <p class="builder__lead">software engineer by trade, but a <strong>builder</strong> at heart. historically; more ideas than time. now; the same 😅 but agentic tools sure have closed the gap.</p>
 
         <div class="shelf shelf--projects">
@@ -619,7 +624,7 @@ permalink: /redesigns/evolved/
                 <h4 class="project__name">
                   {% if project.url %}
                   {% include redesigns/project-href.html project=project %}
-                  <a href="{{ project_href | escape }}"{% if project.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ project.name }}<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>{% if project.url contains '://' %}<span class="sr-only"> (opens in a new tab)</span>{% endif %}</a>
+                  <a href="{{ project_href | escape }}"{% if project.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ project.name }}{% if project.url contains '://' %}<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg><span class="sr-only"> (opens in a new tab)</span>{% endif %}</a>
                   {% else %}
                   {{ project.name }}
                   {% endif %}
@@ -648,7 +653,7 @@ permalink: /redesigns/evolved/
             <li class="farewell">
               <img class="farewell__shot" src="{{ site.baseurl }}/static/img/farewell/{{ project.slug }}/{{ project.cover }}" width="1600" height="1000" alt="" loading="lazy" decoding="async">
               <div class="farewell__head">
-                <h4 class="farewell__name"><a href="{{ site.baseurl }}/farewell/{{ project.slug }}/">{{ project.name }}<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></h4>
+                <h4 class="farewell__name"><a href="{{ site.baseurl }}/farewell/{{ project.slug }}/">{{ project.name }}</a></h4>
                 <span class="farewell__years">{{ project.years }}</span>
               </div>
               <p class="farewell__desc">{{ project.description }}</p>
@@ -665,7 +670,7 @@ permalink: /redesigns/evolved/
       </section>
 
       <section class="panel" id="s-sommelier" data-section="sommelier" aria-labelledby="h-sommelier">
-        <h2 class="sr-only" id="h-sommelier">sommelier</h2>
+        <h2 class="panel__title sr-only" id="h-sommelier">sommelier</h2>
         <div class="note">
           <p>terroir, old school farming, and centuries of tradition and craftsmanship &mdash; the final product&rsquo;s enjoyment doesn&rsquo;t hurt either!</p>
           <p>Court of Master Sommeliers certified in December <span class="num">2019</span>.</p>
@@ -674,24 +679,24 @@ permalink: /redesigns/evolved/
       </section>
 
       <section class="panel" id="s-marathoner" data-section="marathoner" aria-labelledby="h-marathoner">
-        <h2 class="sr-only" id="h-marathoner">marathoner</h2>
+        <h2 class="panel__title sr-only" id="h-marathoner">marathoner</h2>
         <div class="note">
           <p>from couch to 5k to&nbsp;&hellip; <span class="num">26.2</span> awful miles. wacky hobby #2 started with</p>
           <blockquote>&ldquo;I&rsquo;m going to run the NYC marathon&rdquo;</blockquote>
           <p>to unfortunately actually doing it.</p>
-          <p>but proudly finished it in November <span class="num">2025</span>. marathoner ✅, but still not a runner.</p>
+          <p>but proudly finished it in November <span class="num">2025</span>. marathoner&nbsp;✅, but still not a runner.</p>
         </div>
       </section>
 
       <section class="panel" id="s-blimp-pilot" data-section="blimp-pilot" aria-labelledby="h-blimp-pilot">
-        <h2 class="sr-only" id="h-blimp-pilot">blimp pilot (someday)</h2>
+        <h2 class="panel__title sr-only" id="h-blimp-pilot">blimp pilot (someday)</h2>
         <div class="note">
           <p>i think this would be super awesome. please <a href="mailto:{{ site.harmony.email }}?subject=blimp%20pilot">reach out</a> if you have a connection to teachers or certification programs.</p>
         </div>
       </section>
 
       <section class="panel" id="s-chef" data-section="chef" aria-labelledby="h-chef">
-        <h2 class="sr-only" id="h-chef">chef (someday)</h2>
+        <h2 class="panel__title sr-only" id="h-chef">chef (someday)</h2>
         <div class="note">
           <p>culinary school <s>coming soon</s> maybe one day.</p>
         </div>
@@ -805,6 +810,7 @@ permalink: /redesigns/evolved/
       updateQueryParam(match);
     } else {
       setState(DEFAULT_ROLE);
+      if (target) updateQueryParam(null);
     }
   })();
 
