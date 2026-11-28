@@ -406,6 +406,8 @@ permalink: /redesigns/airship/
       .pen-pointer svg { width: 70px; height: 46px; margin: 0 0 4px 30px; }
       .sun { left: calc(var(--rail) + var(--col) + 70px); }
       .leg { scroll-margin-top: 32px; }
+      .ground { padding-left: calc(var(--rail) + 40px); }
+      .ground__inner { margin: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -767,6 +769,7 @@ permalink: /redesigns/airship/
     var ship = document.querySelector('.airship');
     var pitchEl = document.querySelector('.airship__pitch');
     var altOut = document.querySelector('[data-alt-out]');
+    var altUnit = document.querySelector('.altimeter__num small');
     var theme = document.querySelector('meta[name="theme-color"]');
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.route a'));
     var sections = Array.prototype.slice.call(document.querySelectorAll('.leg'));
@@ -834,6 +837,7 @@ permalink: /redesigns/airship/
       }
       if (p > 0.995) alt = 0;
       if (altOut) altOut.textContent = alt <= 0 ? 'moored' : fmt.format(Math.round(alt / 10) * 10);
+      if (altUnit) altUnit.style.display = alt <= 0 ? 'none' : '';
 
       // Scroll spy
       var active = -1;
