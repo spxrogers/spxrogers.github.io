@@ -1,43 +1,44 @@
 ---
-layout: landing
+layout: page
 ---
 {% assign project = site.data.farewells | where: "slug", page.farewell | first %}
 {% assign img_dir = site.baseurl | append: '/static/img/farewell/' | append: project.slug | append: '/' %}
-<main class="site farewell">
-  <a class="farewell__back" href="{{ site.baseurl }}/?t=builder">
-    <span class="farewell__back-arrow" aria-hidden="true">&larr;</span> builder
+<main id="main" class="farewell">
+  <a class="back" href="{{ site.baseurl }}/?t=builder">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+    builder
   </a>
 
   <header class="farewell__header">
-    <p class="farewell__eyebrow">a fond farewell &middot; {{ project.years }}</p>
     <h1 class="farewell__title">{{ project.name }}</h1>
     <p class="farewell__tagline">&ldquo;{{ project.tagline }}&rdquo;</p>
+    <p class="farewell__meta">a fond farewell, <span class="years">{{ project.years }}</span></p>
     {% if project.tags %}
-    <div class="project-card__tags farewell__tags">
-      {% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
-    </div>
+    <ul class="tags" aria-label="built with">
+      {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+    </ul>
     {% endif %}
   </header>
 
-  <section class="farewell__story">
+  <section class="farewell__story prose" aria-label="the story">
     {% for paragraph in project.story %}<p>{{ paragraph }}</p>
     {% endfor %}
   </section>
 
-  <p class="showcase-label">how it looked</p>
+  <h2 class="section-title">how it looked</h2>
 
-  <div class="farewell__gallery">
+  <ul class="gallery" role="list">
     {% for shot in project.screenshots %}
-    <figure class="farewell__shot">
-      <a href="{{ img_dir }}{{ shot.file }}" class="farewell__shot-link">
-        <img src="{{ img_dir }}{{ shot.file }}" alt="{{ shot.alt | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
-      </a>
-      <figcaption>{{ shot.caption }}</figcaption>
-    </figure>
+    <li>
+      <figure class="shot">
+        <a href="{{ img_dir }}{{ shot.file }}" class="shot__link">
+          <img src="{{ img_dir }}{{ shot.file }}" alt="{{ shot.alt | escape }}" width="1600" height="1000" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+        </a>
+        <figcaption>{{ shot.caption }}</figcaption>
+      </figure>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
 
-  <p class="farewell__note">
-    Screenshots taken with made-up sample people and data.
-  </p>
+  <p class="farewell__note">Screenshots taken with made-up sample people and data.</p>
 </main>
