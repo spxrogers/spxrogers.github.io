@@ -1,6 +1,6 @@
 {%- comment -%}
   Sets `project_href` for a project from site.data.projects, appending the same UTM
-  params the live builder tab uses. Usage: {% include redesigns/project-href.html project=project %}
+  params the live builder tab uses. Usage: {% include project-href.html project=project %}
 {%- endcomment -%}
 {%- assign project_href = include.project.url -%}
 {%- if include.project.url contains '://' -%}

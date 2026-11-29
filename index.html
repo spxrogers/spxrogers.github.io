@@ -1,137 +1,822 @@
 ---
-layout: landing
+layout: null
 ---
-<div class="site">
-  <section class="hero">
-    <img src="{{ site.baseurl }}/static/img/photo.jpg" alt="Steven Rogers" class="hero__photo">
-    <h1 class="hero__name">Steven Rogers</h1>
-    <p class="hero__blurb">husband + dad, <s>software engineering</s> <code class="hero__code">builder</code>, unrelated wacky hobbies, and working on the intersection of code &amp; craft.</p>
-  </section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.harmony.name }}</title>
+  <meta name="description" content="{{ site.harmony.meta_description | strip_newlines | strip }}">
+  <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10131b" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --ground: #f5f6f8;
+      --surface: #ffffff;
+      --ink: #161a2c;
+      --ink-2: #3a4054;
+      --muted: #5b6275;
+      --line: #dde1e8;
+      --line-strong: #c3c9d4;
+      --accent: #2f4f86;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(47, 79, 134, 0.08);
+      --accent-line: rgba(47, 79, 134, 0.22);
+      --ok: #1f7a4a;
+      --shadow: 0 1px 2px rgba(22, 26, 44, 0.05), 0 8px 24px -12px rgba(22, 26, 44, 0.18);
+      --shadow-lift: 0 2px 4px rgba(22, 26, 44, 0.06), 0 18px 36px -16px rgba(22, 26, 44, 0.28);
+      --shot-filter: grayscale(0.4);
 
-  <nav class="roles" aria-label="Roles">
-    <button class="role-btn" data-role="husband">husband + dad</button>
-    <button class="role-btn" data-role="builder">builder</button>
-    <button class="role-btn" data-role="sommelier">sommelier</button>
-    <button class="role-btn" data-role="marathoner">marathoner</button>
-    <button class="role-btn" data-role="blimp-pilot">blimp pilot</button>
-    <button class="role-btn" data-role="chef">chef</button>
-  </nav>
-
-  <div class="subsections">
-    <div class="subsection" data-section="husband">
-      {% include roles/husband.html %}
-    </div>
-    <div class="subsection subsection--showcase" data-section="builder">
-      {% include roles/builder.html %}
-    </div>
-    <div class="subsection" data-section="sommelier">
-      {% include roles/sommelier.html %}
-    </div>
-    <div class="subsection" data-section="marathoner">
-      {% include roles/marathoner.html %}
-    </div>
-    <div class="subsection" data-section="blimp-pilot">
-      {% include roles/blimp-pilot.html %}
-    </div>
-    <div class="subsection" data-section="chef">
-      {% include roles/chef.html %}
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <p class="site-footer__contact">
-      <a href="mailto:{{ site.harmony.email }}">{{ site.harmony.email }}</a>
-      <button type="button" class="copy-email" data-email="{{ site.harmony.email }}" aria-label="Copy email to clipboard" title="Copy email to clipboard">
-        <svg class="copy-email__icon copy-email__icon--copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        <svg class="copy-email__icon copy-email__icon--check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 6 9 17l-5-5"></path>
-        </svg>
-      </button>
-    </p>
-  </footer>
-</div>
-
-<div class="toast" role="status" aria-live="polite"></div>
-
-<script>
-  (function () {
-    var buttons = document.querySelectorAll('.role-btn');
-    var sections = document.querySelectorAll('.subsection');
-
-    function selectRole(btn) {
-      buttons.forEach(function (b) { b.classList.remove('is-active'); });
-      sections.forEach(function (s) { s.classList.remove('is-visible'); });
-
-      btn.classList.add('is-active');
-      document.querySelector('[data-section="' + btn.getAttribute('data-role') + '"]').classList.add('is-visible');
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #10131b;
+        --surface: #171b26;
+        --ink: #e8eaf0;
+        --ink-2: #c4c9d5;
+        --muted: #99a0b1;
+        --line: #252b39;
+        --line-strong: #343c4e;
+        --accent: #a6c0f2;
+        --accent-ink: #10131b;
+        --accent-soft: rgba(166, 192, 242, 0.09);
+        --accent-line: rgba(166, 192, 242, 0.28);
+        --ok: #79d3a1;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+        --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 20px 40px -16px rgba(0, 0, 0, 0.8);
+        --shot-filter: grayscale(0.4) brightness(0.86);
+      }
     }
 
-    function clearSelection() {
-      buttons.forEach(function (b) { b.classList.remove('is-active'); });
-      sections.forEach(function (s) { s.classList.remove('is-visible'); });
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-optical-sizing: auto;
+      font-feature-settings: "cv11";
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .skip {
+      position: absolute; left: 1rem; top: -3rem; z-index: 10;
+      background: var(--ink); color: var(--ground);
+      padding: 0.5rem 0.9rem; border-radius: 6px; text-decoration: none;
+      font-size: 0.875rem; font-weight: 500;
+    }
+    .skip:focus { top: 1rem; }
+
+    .page {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: clamp(3rem, 8vh, 5.5rem) 1.25rem 2.5rem;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      text-align: center;
+      max-width: 40rem;
+      margin: 0 auto;
+    }
+    .hero__photo {
+      width: clamp(7rem, 5.5rem + 3vw, 8.5rem);
+      height: clamp(7rem, 5.5rem + 3vw, 8.5rem);
+      margin: 0 auto 1.75rem;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      background: var(--line);
+      box-shadow: 0 0 0 4px var(--ground), 0 0 0 5px var(--line-strong);
+    }
+    .hero__name {
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 30;
+      font-optical-sizing: auto;
+      font-weight: 480;
+      font-size: clamp(2.75rem, 1.6rem + 4.2vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.25rem;
+      text-wrap: balance;
+    }
+    .hero__blurb {
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 50;
+      font-weight: 360;
+      font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.4375rem);
+      line-height: 1.5;
+      color: var(--ink-2);
+      margin: 0 auto;
+      max-width: 34rem;
+      text-wrap: balance;
+    }
+    .strike {
+      text-decoration: none;
+      color: var(--muted);
+      background-image: linear-gradient(currentColor, currentColor);
+      background-repeat: no-repeat;
+      background-position: 0 58%;
+      background-size: 100% 1.5px;
+    }
+    .nobr { white-space: nowrap; }
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.78em;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: 6px;
+      padding: 0.08em 0.42em 0.12em;
+      white-space: nowrap;
+      display: inline-block;
+      line-height: 1.35;
+      vertical-align: 0.06em;
+    }
+
+    /* ---------- Role pills ---------- */
+    .roles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      column-gap: 1.5rem;
+      row-gap: 0.75rem;
+      margin: 2.75rem auto 0;
+    }
+    .roles__group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .roles__group + .roles__group { position: relative; }
+    @media (min-width: 52rem) {
+      .roles { column-gap: 1.75rem; }
+      .roles__group + .roles__group::before {
+        content: "";
+        position: absolute;
+        left: -0.875rem;
+        top: 50%;
+        width: 1px;
+        height: 1.25rem;
+        margin-top: -0.625rem;
+        background: var(--line-strong);
+      }
+    }
+    .roles__someday {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 0 0.15rem 0 0.35rem;
+    }
+    .pill {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1;
+      padding: 0.7rem 1.15rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 6px 16px -8px var(--accent);
+    }
+    .pill--someday {
+      background: transparent;
+      border-style: dashed;
+      color: var(--muted);
+    }
+    .pill--someday[aria-pressed="true"] { border-style: solid; }
+
+    /* ---------- Sections stage ---------- */
+    .stage {
+      margin-top: 3.25rem;
+    }
+    .js .panel:not(.is-open) { display: none; }
+    .panel { outline: none; }
+    html:not(.js) .panel__title {
+      position: static; width: auto; height: auto; margin: 3rem 0 1rem; clip: auto; overflow: visible;
+      text-align: center; font-family: var(--serif); font-weight: 450; font-size: 1.5rem;
+    }
+
+    /* Personal notes (family + hobbies) */
+    .note {
+      max-width: 36rem;
+      margin: 0 auto;
+      text-align: center;
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 50;
+      font-weight: 360;
+      font-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.375rem);
+      line-height: 1.55;
+      color: var(--ink);
+      padding: 0.5rem 0 1rem;
+    }
+    .note p { margin: 0 0 0.85em; text-wrap: balance; }
+    .note p:last-child { margin-bottom: 0; }
+    .note .aside { color: var(--muted); font-size: 0.85em; }
+    .note blockquote {
+      margin: 0.4em auto 0.75em;
+      font-style: italic;
+      font-size: 1.3em;
+      line-height: 1.3;
+      font-weight: 400;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .note a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+    .note a:hover { text-decoration-thickness: 2px; }
+    .note s { color: var(--muted); text-decoration-thickness: 1.5px; }
+    .note .num { font-variant-numeric: lining-nums tabular-nums; }
+
+    /* Builder */
+    .builder__lead {
+      max-width: 38rem;
+      margin: 0 auto 4rem;
+      text-align: center;
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 50;
+      font-weight: 360;
+      font-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.375rem);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+    .builder__lead strong { font-weight: 560; }
+    .shelf__title {
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 30;
+      font-weight: 450;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0 0 0.4rem;
+    }
+    .shelf__intro {
+      margin: 0 0 1.75rem;
+      color: var(--muted);
+      max-width: 48rem;
+      text-wrap: pretty;
+    }
+    .shelf + .shelf { margin-top: 5rem; }
+    .shelf--projects .shelf__title { margin-bottom: 1.5rem; }
+
+    .year {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line-strong);
+    }
+    .year__label {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.125rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--muted);
+      margin: 0;
+      padding: 0.9rem 0 0;
+      letter-spacing: 0.01em;
+    }
+    .year__list { list-style: none; margin: 0; padding: 0; }
+    .project {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+      padding: 1.15rem 0 1.35rem;
+    }
+    .project + .project { border-top: 1px solid var(--line); }
+    .project__name {
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 30;
+      font-weight: 500;
+      font-size: 1.3125rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    .project__name a {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+    }
+    .project__name a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+    }
+    .ext {
+      width: 0.7em;
+      height: 0.7em;
+      flex: none;
+      color: var(--accent);
+      transition: transform 0.25s var(--ease-out);
+    }
+    .project:hover .ext,
+    .farewell:hover .ext { transform: translate(2px, -2px); }
+    .project:has(a:hover) .project__name a,
+    .project__name a:focus-visible { color: var(--accent); }
+    .project__desc {
+      margin: 0;
+      color: var(--ink-2);
+      max-width: 40rem;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+    }
+    .project__desc strong { color: var(--ink); font-weight: 600; }
+    .project__desc code, .farewell__desc code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: 4px;
+      padding: 0.02em 0.32em;
+    }
+    .project__desc a {
+      position: relative;
+      z-index: 1;
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--accent-line);
+      text-underline-offset: 0.18em;
+    }
+    .project__desc a:hover { text-decoration-color: currentColor; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.85rem;
+      list-style: none;
+      margin: 0.35rem 0 0;
+      padding: 0;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 48rem) {
+      .year {
+        grid-template-columns: 6.5rem 1fr;
+      }
+      .year__label {
+        font-size: 1.75rem;
+        line-height: 1;
+        padding-top: 1.45rem;
+        position: sticky;
+        top: 1.5rem;
+        align-self: start;
+      }
+      .project {
+        grid-template-columns: minmax(10rem, 13rem) 1fr;
+        column-gap: 2rem;
+        padding: 1.35rem 0 1.5rem;
+      }
+      .project__body { min-width: 0; }
+      .project__name { padding-top: 0.05rem; }
+    }
+
+    /* Farewells */
+    .farewells {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem 2.5rem;
+    }
+    @media (min-width: 44rem) {
+      .farewells { grid-template-columns: 1fr 1fr; }
+    }
+    .farewell { position: relative; min-width: 0; }
+    .farewell__shot {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      filter: var(--shot-filter);
+      transition: filter 0.4s ease, box-shadow 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+    }
+    .farewell:hover .farewell__shot,
+    .farewell:focus-within .farewell__shot {
+      filter: none;
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-3px);
+    }
+    .farewell__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.25rem 0 0.4rem;
+    }
+    .farewell__name {
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 30;
+      font-weight: 500;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .farewell__name a {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+    .farewell__name a::after { content: ""; position: absolute; inset: 0; }
+    .farewell:hover .farewell__name a { color: var(--accent); }
+    .farewell__name a { text-decoration-color: transparent; }
+    .farewell__years {
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      color: var(--muted);
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    .farewell__desc { margin: 0; color: var(--ink-2); text-wrap: pretty; }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      margin-top: 6rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+    }
+    .contact__email {
+      font-family: var(--serif);
+      font-variation-settings: "SOFT" 50;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--line-strong);
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color 0.2s ease;
+    }
+    .contact__email:hover { text-decoration-color: var(--accent); }
+    .copy {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1;
+      padding: 0.5rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      touch-action: manipulation;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .copy:hover { color: var(--accent); border-color: var(--accent); }
+    .copy svg { width: 0.95rem; height: 0.95rem; }
+    .copy__done { display: none; }
+    .copy.is-copied { color: var(--ok); border-color: var(--ok); }
+    .copy.is-copied .copy__idle { display: none; }
+    .copy.is-copied .copy__done { display: inline-flex; }
+    .footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .footer__links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer__links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+
+    /* ---------- Motion ---------- */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .strike { animation: strike 0.55s 0.35s var(--ease-out) backwards; }
+      .js .hero__blurb .chip { animation: chip-in 0.5s 0.8s var(--ease-out) backwards; }
+    }
+    @keyframes strike { from { background-size: 0% 1.5px; } }
+    @keyframes chip-in {
+      from { opacity: 0; transform: translateY(0.2em); filter: blur(3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#sections">skip to sections</a>
+  <div class="page">
+    <header class="hero">
+      <img class="hero__photo" src="{{ site.baseurl }}/static/img/photo-320.jpg" srcset="{{ site.baseurl }}/static/img/photo-320.jpg 320w, {{ site.baseurl }}/static/img/photo-640.jpg 640w" sizes="160px" width="160" height="160" alt="Steven Rogers" fetchpriority="high" decoding="async">
+      <h1 class="hero__name">Steven Rogers</h1>
+      <p class="hero__blurb">husband + dad, <span class="nobr"><s class="strike">software engineering</s> <code class="chip">builder</code>,</span> unrelated wacky hobbies, and working on the intersection of code &amp; craft.</p>
+    </header>
+
+    <nav class="roles" aria-label="sections">
+      <div class="roles__group" role="group" aria-label="family">
+        <button type="button" class="pill" data-role="husband" aria-pressed="false" aria-controls="s-husband">husband + dad</button>
+      </div>
+      <div class="roles__group" role="group" aria-label="builder">
+        <button type="button" class="pill" data-role="builder" aria-pressed="false" aria-controls="s-builder">builder</button>
+      </div>
+      <div class="roles__group" role="group" aria-label="hobbies">
+        <button type="button" class="pill" data-role="sommelier" aria-pressed="false" aria-controls="s-sommelier">sommelier</button>
+        <button type="button" class="pill" data-role="marathoner" aria-pressed="false" aria-controls="s-marathoner">marathoner</button>
+      </div>
+      <div class="roles__group" role="group" aria-label="someday hobbies">
+        <span class="roles__someday" aria-hidden="true">someday</span>
+        <button type="button" class="pill pill--someday" data-role="blimp-pilot" aria-pressed="false" aria-controls="s-blimp-pilot">blimp pilot</button>
+        <button type="button" class="pill pill--someday" data-role="chef" aria-pressed="false" aria-controls="s-chef">chef</button>
+      </div>
+    </nav>
+
+    <main class="stage" id="sections" tabindex="-1">
+      <section class="panel is-open" id="s-husband" data-section="husband" aria-labelledby="h-husband">
+        <h2 class="panel__title sr-only" id="h-husband">husband + dad</h2>
+        <div class="note">
+          <p>high school sweethearts with an added mix of two lovable tornadoes. two lessons: 1)&nbsp;patience, 2)&nbsp;black coffee, and 3)&nbsp;off-by-one errors.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="s-builder" data-section="builder" aria-labelledby="h-builder">
+        <h2 class="panel__title sr-only" id="h-builder">builder</h2>
+        <p class="builder__lead">software engineer by trade, but a <strong>builder</strong> at heart. historically; more ideas than time. now; the same 😅 but agentic tools sure have closed the gap.</p>
+
+        <div class="shelf shelf--projects">
+          <h3 class="shelf__title">selected personal projects</h3>
+          {% assign project_years = site.data.projects | group_by: "year" %}
+          {% for group in project_years %}
+          <div class="year">
+            <p class="year__label">{% if group.name != "" %}{{ group.name }}{% endif %}</p>
+            <ul class="year__list">
+              {% for project in group.items %}
+              <li class="project">
+                <h4 class="project__name">
+                  {% if project.url %}
+                  {% include project-href.html project=project %}
+                  <a href="{{ project_href | escape }}"{% if project.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ project.name }}{% if project.url contains '://' %}<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg><span class="sr-only"> (opens in a new tab)</span>{% endif %}</a>
+                  {% else %}
+                  {{ project.name }}
+                  {% endif %}
+                </h4>
+                <div class="project__body">
+                  <p class="project__desc">{{ project.description }}</p>
+                  {% if project.tags %}
+                  <ul class="tags" aria-label="built with">
+                    {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+                  </ul>
+                  {% endif %}
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+
+        {% if site.data.farewells %}
+        <div class="shelf shelf--farewells">
+          <h3 class="shelf__title">fond farewells</h3>
+          <p class="shelf__intro">tiny startups that got built and shipped, then never found their audience. gone, but not forgotten.</p>
+          <ul class="farewells" role="list" style="list-style:none;margin:0;padding:0">
+            {% for project in site.data.farewells %}
+            <li class="farewell">
+              <img class="farewell__shot" src="{{ site.baseurl }}/static/img/farewell/{{ project.slug }}/{{ project.cover }}" width="1600" height="1000" alt="" loading="lazy" decoding="async">
+              <div class="farewell__head">
+                <h4 class="farewell__name"><a href="{{ site.baseurl }}/farewell/{{ project.slug }}/">{{ project.name }}</a></h4>
+                <span class="farewell__years">{{ project.years }}</span>
+              </div>
+              <p class="farewell__desc">{{ project.description }}</p>
+              {% if project.tags %}
+              <ul class="tags" aria-label="built with">
+                {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="panel" id="s-sommelier" data-section="sommelier" aria-labelledby="h-sommelier">
+        <h2 class="panel__title sr-only" id="h-sommelier">sommelier</h2>
+        <div class="note">
+          <p>terroir, old school farming, and centuries of tradition and craftsmanship &mdash; the final product&rsquo;s enjoyment doesn&rsquo;t hurt either!</p>
+          <p>Court of Master Sommeliers certified in December <span class="num">2019</span>.</p>
+          <p class="aside">wacky hobby numero uno.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="s-marathoner" data-section="marathoner" aria-labelledby="h-marathoner">
+        <h2 class="panel__title sr-only" id="h-marathoner">marathoner</h2>
+        <div class="note">
+          <p>from couch to 5k to&nbsp;&hellip; <span class="num">26.2</span> awful miles. wacky hobby #2 started with</p>
+          <blockquote>&ldquo;I&rsquo;m going to run the NYC marathon&rdquo;</blockquote>
+          <p>to unfortunately actually doing it.</p>
+          <p>but proudly finished it in November <span class="num">2025</span>. marathoner&nbsp;✅, but still not a runner.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="s-blimp-pilot" data-section="blimp-pilot" aria-labelledby="h-blimp-pilot">
+        <h2 class="panel__title sr-only" id="h-blimp-pilot">blimp pilot (someday)</h2>
+        <div class="note">
+          <p>i think this would be super awesome. please <a href="mailto:{{ site.harmony.email }}?subject=blimp%20pilot">reach out</a> if you have a connection to teachers or certification programs.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="s-chef" data-section="chef" aria-labelledby="h-chef">
+        <h2 class="panel__title sr-only" id="h-chef">chef (someday)</h2>
+        <div class="note">
+          <p>culinary school <s>coming soon</s> maybe one day.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="contact">
+        <a class="contact__email" href="mailto:{{ site.harmony.email }}">{{ site.harmony.email }}</a>
+        <button type="button" class="copy" data-email="{{ site.harmony.email }}" aria-label="copy email address">
+          <span class="copy__idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+          <span class="copy__done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="copy__label">copy</span>
+        </button>
+        <span class="sr-only" role="status" aria-live="polite" id="copy-status"></span>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://github.com/spxrogers" target="_blank" rel="noopener">github<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+    var stage = document.querySelector('.stage');
+    var DEFAULT_ROLE = 'husband';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var running = [];
+
+    function stopRunning() {
+      running.forEach(function (a) { a.cancel(); });
+      running = [];
+      stage.style.overflow = '';
+    }
+
+    function setState(role) {
+      pills.forEach(function (p) {
+        p.setAttribute('aria-pressed', p.getAttribute('data-role') === role ? 'true' : 'false');
+      });
+      panels.forEach(function (s) {
+        s.classList.toggle('is-open', s.getAttribute('data-section') === role);
+      });
+    }
+
+    function open(role, animate) {
+      var canAnimate = animate && !reduce.matches && stage.animate;
+      stopRunning();
+      var from = canAnimate ? stage.getBoundingClientRect().height : 0;
+      setState(role);
+      if (!canAnimate) return;
+
+      var to = stage.getBoundingClientRect().height;
+      stage.style.overflow = 'clip';
+      var grow = stage.animate(
+        [{ height: from + 'px' }, { height: to + 'px' }],
+        { duration: Math.min(620, 320 + Math.abs(to - from) * 0.08), easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+      );
+      grow.onfinish = function () { stage.style.overflow = ''; };
+      running.push(grow);
+
+      var panel = role && document.querySelector('[data-section="' + role + '"]');
+      if (!panel) return;
+      var parts = panel.querySelectorAll('.note, .builder__lead, .shelf__title, .year, .shelf__intro, .farewell');
+      Array.prototype.forEach.call(parts, function (el, i) {
+        running.push(el.animate(
+          [
+            { opacity: 0, transform: 'translateY(10px)', filter: 'blur(4px)' },
+            { opacity: 1, transform: 'none', filter: 'blur(0)' }
+          ],
+          { duration: 520, delay: Math.min(i, 6) * 55, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+        ));
+      });
     }
 
     // Reflect the selected pill in the `t` query param for copy/paste deep links.
     function updateQueryParam(role) {
       if (!window.history || !window.history.replaceState) return;
       var url = new URL(window.location.href);
-      if (role) {
-        url.searchParams.set('t', role);
-      } else {
-        url.searchParams.delete('t');
-      }
+      if (role) url.searchParams.set('t', role);
+      else url.searchParams.delete('t');
       window.history.replaceState(null, '', url.toString());
     }
 
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var wasActive = btn.classList.contains('is-active');
-        if (wasActive) {
-          clearSelection();
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var role = pill.getAttribute('data-role');
+        if (pill.getAttribute('aria-pressed') === 'true') {
+          open(null, true);
           updateQueryParam(null);
         } else {
-          selectRole(btn);
-          updateQueryParam(btn.getAttribute('data-role'));
+          open(role, true);
+          updateQueryParam(role);
         }
       });
     });
 
-    // Deep linking: on load, open the pill named in `?t=<pill_id>` (case insensitive).
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      var target = params.get('t');
-      if (!target) return;
+    // Deep linking: `?t=<pill_id>` (case insensitive). Without one, open on the builder.
+    var target = new URLSearchParams(window.location.search).get('t');
+    var match = null;
+    if (target) {
       target = target.toLowerCase();
-      for (var i = 0; i < buttons.length; i++) {
-        if (buttons[i].getAttribute('data-role').toLowerCase() === target) {
-          selectRole(buttons[i]);
-          // Normalize the param to the canonical pill id casing.
-          updateQueryParam(buttons[i].getAttribute('data-role'));
-          return;
-        }
-      }
-    })();
+      pills.forEach(function (p) {
+        if (p.getAttribute('data-role').toLowerCase() === target) match = p.getAttribute('data-role');
+      });
+    }
+    if (match) {
+      setState(match);
+      updateQueryParam(match);
+    } else {
+      setState(DEFAULT_ROLE);
+      if (target) updateQueryParam(null);
+    }
   })();
 
   (function () {
-    var copyBtn = document.querySelector('.copy-email');
-    var toast = document.querySelector('.toast');
-    if (!copyBtn || !toast) return;
-
-    var resetTimer;
-    var toastTimer;
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add('is-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        toast.classList.remove('is-visible');
-      }, 3000);
-    }
+    var btn = document.querySelector('.copy');
+    var label = btn && btn.querySelector('.copy__label');
+    var status = document.getElementById('copy-status');
+    if (!btn) return;
+    var timer;
 
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -145,25 +830,29 @@ layout: landing
         temp.style.left = '-9999px';
         document.body.appendChild(temp);
         temp.select();
-        try {
-          document.execCommand('copy') ? resolve() : reject();
-        } catch (err) {
-          reject(err);
-        }
+        try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
         document.body.removeChild(temp);
       });
     }
 
-    copyBtn.addEventListener('click', function () {
-      var email = copyBtn.getAttribute('data-email');
-      copyText(email).then(function () {
-        copyBtn.classList.add('is-copied');
-        showToast('copied email to clipboard');
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () {
-          copyBtn.classList.remove('is-copied');
-        }, 10000);
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-email')).then(function () {
+        btn.classList.add('is-copied');
+        label.textContent = 'copied';
+        status.textContent = 'copied email to clipboard';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          label.textContent = 'copy';
+          status.textContent = '';
+        }, 4000);
+      }, function () {
+        label.textContent = 'copy failed';
+        status.textContent = 'copy failed, select the address and copy it manually';
       });
     });
   })();
-</script>
+  </script>
+  {% include google-analytics.html %}
+</body>
+</html>
