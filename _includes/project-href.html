@@ -1,0 +1,11 @@
+{%- comment -%}
+  Sets `project_href` for a project from site.data.projects, appending the same UTM
+  params the live builder tab uses. Usage: {% include project-href.html project=project %}
+{%- endcomment -%}
+{%- assign project_href = include.project.url -%}
+{%- if include.project.url contains '://' -%}
+  {%- assign url_parts = include.project.url | split: '#' -%}
+  {%- if url_parts[0] contains '?' -%}{%- assign utm_sep = '&' -%}{%- else -%}{%- assign utm_sep = '?' -%}{%- endif -%}
+  {%- assign project_href = url_parts[0] | append: utm_sep | append: 'utm_source=spxrogers.com&utm_medium=referral&utm_campaign=builder-projects' -%}
+  {%- if url_parts.size > 1 -%}{%- assign project_href = project_href | append: '#' | append: url_parts[1] -%}{%- endif -%}
+{%- endif -%}

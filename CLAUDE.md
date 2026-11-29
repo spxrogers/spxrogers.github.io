@@ -28,7 +28,9 @@ just run    # jekyll serve (localhost:4000)
 - `_includes/` — Reusable HTML partials
 - `assets/` — CSS/Sass, images, fonts
 - `static/` — Static pages
-- `index.html` — Homepage
+- `index.html` — Homepage. Self-contained (`layout: null`): its CSS and JS are inline. Role pills (`?t=<role>` deep links) reveal each section; builder content comes from `_data/projects.yml` and `_data/farewells.yml`.
+- `_includes/project-href.html` — Adds UTM params to external project links
+- `_layouts/landing.html` + `assets/css/landing.scss` — Used by the 404 page and `/farewell/<slug>/` pages
 
 ## Conventions
 
