@@ -39,7 +39,3 @@ exclude:
   - .gitignore
   - .sass-cache
 
-# Sass conversion configs
-sass:
-    sass_dir: assets/css/_sass
-    style: compressed
