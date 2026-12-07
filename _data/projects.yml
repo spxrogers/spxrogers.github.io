@@ -8,6 +8,12 @@
 #   tags        (optional) list of tech / keywords -> pills
 #   url         (optional) if present the card links out; external URLs open in a new tab
 
+- name: spxmode
+  year: 2026
+  description: "My personal agentic engineering workflow, packaged as a Claude Code plugin of sixteen skills: orchestrate a build across many sessions, plan a change a fresh session can run, gate a pull request through adversarial review, write and rerun verification, and explain or correct a codebase."
+  tags: [claude code, plugin, ai, skills]
+  url: https://github.com/spxrogers/spxmode
+
 - name: agentsync
   year: 2026
   description: "CLI utility to define agentic harness (Claude Code, Codex, Cursor, and more!) skills, MCPs, memories, and configuration <strong>once</strong> and apply to all of your tools."
